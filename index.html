@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 7 PVA - Unit 1: Artistic Perceptions Interactive Quiz</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Ethiopic for crisp Amharic rendering -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 50%, #f8fafc 100%);
+            min-height: 100vh;
+        }
+        .amharic-text {
+            font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+            line-height: 1.75;
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:not(:disabled):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px -3px rgba(79, 70, 229, 0.15);
+        }
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+        .pulse-ring {
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 0.4; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+        /* Custom scrollbar for question navigator */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-600 selection:text-white">
+
+    <!-- Top Navigation / Header Bar -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-indigo-100 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand & Logo -->
+            <div class="flex items-center space-x-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600 via-blue-600 to-amber-500 flex items-center justify-center text-white shadow-md">
+                    <i class="fa-solid fa-palette text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-tight">
+                        YT Tutorial Center <span class="text-indigo-600">| Grade 7 PVA</span>
+                    </h1>
+                    <p class="text-xs text-slate-500 font-medium">Unit 1: Artistic Perceptions &bull; Contact: 0938017837</p>
+                </div>
+            </div>
+
+            <!-- Controls: British Narrator & Teacher Dashboard -->
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <!-- Narrator Status / Toggle -->
+                <button id="narratorToggleBtn" onclick="toggleAutoNarrate()" title="Toggle British Female Voice Narrator"
+                    class="flex items-center space-x-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition">
+                    <i id="narratorIcon" class="fa-solid fa-volume-high text-indigo-600"></i>
+                    <span class="hidden md:inline">UK Narrator:</span>
+                    <span id="narratorStatusText" class="font-bold">ON</span>
+                </button>
+
+                <!-- Teacher Dashboard Toggle -->
+                <button onclick="openTeacherDashboard()"
+                    class="flex items-center space-x-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-sm transition">
+                    <i class="fa-solid fa-chalkboard-user text-amber-400"></i>
+                    <span>Teacher Dashboard</span>
+                    <span id="submissionBadge" class="bg-amber-400 text-slate-900 text-xs font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Notification Box (Replaces alert) -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4"></div>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-5xl mx-auto px-4 py-6 sm:py-10">
+
+        <!-- =========================================================
+             VIEW 1: WELCOME & STUDENT IDENTIFICATION SCREEN
+             ========================================================= -->
+        <section id="welcomeScreen" class="bg-white rounded-3xl shadow-xl border border-indigo-100 overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-700 via-blue-700 to-indigo-900 px-6 py-8 sm:px-10 sm:py-10 text-white relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30 mb-3">
+                        <i class="fa-solid fa-award"></i> Comprehensive Interactive Assessment
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
+                        Unit One: Artistic Perceptions
+                    </h2>
+                    <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+                        Welcome to the Grade 7 Performing and Visual Arts (PVA) interactive examination. This assessment covers all <strong>70 items</strong> from Unit One: 5 True/False items, 5 Matching items, and 60 Multiple-Choice items with instant irreversible feedback, a British female voice narrator, and detailed English &amp; Amharic explanations.
+                    </p>
+                </div>
+                <i class="fa-solid fa-masks-theater text-white/10 text-9xl absolute -right-4 -bottom-6 transform -rotate-12"></i>
+            </div>
+
+            <div class="p-6 sm:p-10">
+                <!-- Assessment Structure Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                    <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-4 flex items-center space-x-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shrink-0">I</div>
+                        <div>
+                            <p class="text-xs font-semibold text-indigo-600 uppercase">Part I</p>
+                            <p class="text-sm font-bold text-slate-900">5 True / False Items</p>
+                        </div>
+                    </div>
+                    <div class="bg-amber-50/70 border border-amber-100 rounded-2xl p-4 flex items-center space-x-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold shrink-0">II</div>
+                        <div>
+                            <p class="text-xs font-semibold text-amber-600 uppercase">Part II</p>
+                            <p class="text-sm font-bold text-slate-900">5 Matching Items</p>
+                        </div>
+                    </div>
+                    <div class="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-4 flex items-center space-x-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0">III</div>
+                        <div>
+                            <p class="text-xs font-semibold text-emerald-600 uppercase">Part III</p>
+                            <p class="text-sm font-bold text-slate-900">60 Multiple-Choice</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Identification Form -->
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-8 mb-6">
+                    <h3 class="text-lg font-bold text-slate-900 mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-id-card text-indigo-600"></i> Student Identification
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-5">Please enter your Full Name and Student ID Number before starting the quiz.</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="studentName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Full Name <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                                <input type="text" id="studentName" placeholder="e.g., Abebe Kebede Tadesse"
+                                    class="w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="studentId" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                ID Number <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i class="fa-solid fa-hashtag"></i>
+                                </span>
+                                <input type="text" id="studentId" placeholder="e.g., PVA-07-1024"
+                                    class="w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rules Reminder & Start Button -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                    <div class="flex items-center gap-2 text-xs text-slate-600">
+                        <i class="fa-solid fa-lock text-amber-500 text-base"></i>
+                        <span>Note: Once an option is selected, your answer is <strong>locked (irreversible)</strong> and instant feedback is shown.</span>
+                    </div>
+                    <button id="startQuizBtn" onclick="startQuiz()"
+                        class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-bold text-base shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-3 transition transform hover:-translate-y-0.5 cursor-pointer">
+                        <span>Start Assessment</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 2: ACTIVE QUIZ INTERFACE
+             ========================================================= -->
+        <section id="quizScreen" class="hidden space-y-5">
+
+            <!-- Student Info & Live Score Pill Bar -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-indigo-100 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <div>
+                        <p id="displayStudentName" class="text-sm font-bold text-slate-900 leading-tight">Student Name</p>
+                        <p id="displayStudentId" class="text-xs text-slate-500 font-medium">ID: ---</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <div class="text-right">
+                        <span class="text-xs text-slate-500 block">Progress</span>
+                        <span id="progressCountText" class="text-sm font-extrabold text-indigo-700">1 / 70</span>
+                    </div>
+                    <div class="h-8 w-px bg-slate-200"></div>
+                    <div class="text-right">
+                        <span class="text-xs text-slate-500 block">Live Score</span>
+                        <span id="liveScoreText" class="text-sm font-extrabold text-emerald-600">0 / 70</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Progress Bar -->
+            <div class="w-full bg-slate-200/80 rounded-full h-2.5 overflow-hidden">
+                <div id="progressBar" class="bg-gradient-to-r from-indigo-600 to-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 1.4%"></div>
+            </div>
+
+            <!-- Question Navigator Drawer / Strip -->
+            <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                        <i class="fa-solid fa-grid-2 text-indigo-500 mr-1"></i> Quick Question Navigator (70 Items)
+                    </span>
+                    <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-500">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Correct</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Wrong</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 inline-block"></span> Unanswered</span>
+                    </div>
+                </div>
+                <div id="questionNavGrid" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-1">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Main Question Card -->
+            <div class="bg-white rounded-3xl shadow-xl border border-indigo-100 p-6 sm:p-8 transition-all">
+                <!-- Question Section Badge & Narrator Controls -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+                    <div class="flex items-center gap-2.5">
+                        <span id="partBadge" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide bg-indigo-100 text-indigo-700">
+                            Part I &bull; True / False
+                        </span>
+                        <span id="questionNumberLabel" class="text-sm font-bold text-slate-500">
+                            Question 1 of 70
+                        </span>
+                    </div>
+
+                    <!-- Dedicated British Woman Narrator Action Buttons -->
+                    <div class="flex items-center gap-2">
+                        <button onclick="narrateCurrentQuestion()"
+                            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition cursor-pointer">
+                            <i class="fa-solid fa-volume-high"></i>
+                            <span>Read Question (UK Voice)</span>
+                        </button>
+                        <button onclick="stopNarration()" title="Stop Voice"
+                            class="p-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+                            <i class="fa-solid fa-stop"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question Prompt -->
+                <div class="mb-6">
+                    <h3 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                        Loading question...
+                    </h3>
+                    <p id="matchingInstruction" class="hidden mt-2 text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-lg inline-block">
+                        <i class="fa-solid fa-hand-pointer mr-1"></i> Select the matching Column B term button below:
+                    </p>
+                </div>
+
+                <!-- Answer Options Container -->
+                <div id="optionsContainer" class="space-y-3">
+                    <!-- Dynamically rendered clickable buttons -->
+                </div>
+
+                <!-- Instant Feedback & Bilingual Elaborated Explanation Panel -->
+                <div id="feedbackPanel" class="hidden mt-7 rounded-2xl border-2 p-5 sm:p-6 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-current/15">
+                        <div class="flex items-center gap-2.5">
+                            <div id="feedbackIconBox" class="w-9 h-9 rounded-xl flex items-center justify-center text-white text-lg">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 id="feedbackTitle" class="text-base sm:text-lg font-extrabold">Correct Answer!</h4>
+                                <p id="feedbackSubtitle" class="text-xs font-semibold opacity-85">Your response is locked and recorded.</p>
+                            </div>
+                        </div>
+
+                        <button onclick="narrateExplanation()"
+                            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-white/90 text-slate-800 hover:bg-white shadow-sm border border-slate-200 transition cursor-pointer">
+                            <i class="fa-solid fa-headphones text-indigo-600"></i>
+                            <span>Listen to Explanation</span>
+                        </button>
+                    </div>
+
+                    <!-- Elaborated English Explanation -->
+                    <div class="space-y-4">
+                        <div class="bg-white/85 rounded-xl p-4 border border-slate-200/70">
+                            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-md mb-1.5">
+                                <i class="fa-solid fa-language mr-1"></i> Detailed Explanation (English)
+                            </span>
+                            <p id="explanationEn" class="text-sm text-slate-800 leading-relaxed"></p>
+                        </div>
+
+                        <!-- Elaborated Amharic Explanation -->
+                        <div class="bg-white/85 rounded-xl p-4 border border-slate-200/70">
+                            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md mb-1.5">
+                                <i class="fa-solid fa-book-open mr-1"></i> ዝርዝር ማብራሪያ (በአማርኛ)
+                            </span>
+                            <p id="explanationAm" class="amharic-text text-sm sm:text-base text-slate-800"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Footer: Back, Jump/Skip, Next, Submit -->
+                <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <!-- Back Button -->
+                    <button id="prevBtn" onclick="goPrev()"
+                        class="px-5 py-3 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 transition cursor-pointer">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Back</span>
+                    </button>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <!-- Jump Next / Skip Unanswered Button -->
+                        <button id="skipBtn" onclick="jumpNextUnanswered()"
+                            class="px-4 py-3 rounded-xl font-bold text-sm bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 flex items-center gap-2 transition cursor-pointer">
+                            <span>Jump Next / Skip</span>
+                            <i class="fa-solid fa-forward"></i>
+                        </button>
+
+                        <!-- Next Question Button -->
+                        <button id="nextBtn" onclick="goNext()"
+                            class="px-6 py-3 rounded-xl font-bold text-sm bg-indigo-600 text-white hover:bg-indigo-700 shadow-md shadow-indigo-600/20 flex items-center gap-2 transition cursor-pointer">
+                            <span>Next</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                        <!-- Submit Quiz Button -->
+                        <button id="submitQuizBtn" onclick="submitQuiz()"
+                            class="px-6 py-3 rounded-xl font-bold text-sm bg-emerald-600 text-white hover:bg-emerald-700 shadow-md shadow-emerald-600/25 flex items-center gap-2 transition cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Submit Quiz</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 3: FINAL RESULTS & EMAIL SUBMISSION SCREEN
+             ========================================================= -->
+        <section id="resultsScreen" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl shadow-xl border border-indigo-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-700 via-blue-700 to-emerald-700 p-8 text-white text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-sm mx-auto flex items-center justify-center text-3xl mb-4 shadow-inner">
+                        <i class="fa-solid fa-trophy text-amber-300"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-1">Assessment Completed!</h2>
+                    <p id="resultStudentMeta" class="text-indigo-100 text-sm font-medium">Student: --- | ID: ---</p>
+                </div>
+
+                <div class="p-6 sm:p-10">
+                    <!-- Score Summary Cards -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                        <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 text-center">
+                            <p class="text-xs font-bold text-indigo-600 uppercase">Total Score</p>
+                            <p id="finalScoreFraction" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0 / 70</p>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 text-center">
+                            <p class="text-xs font-bold text-emerald-600 uppercase">Percentage</p>
+                            <p id="finalPercentage" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">0%</p>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-100 rounded-2xl p-4 text-center">
+                            <p class="text-xs font-bold text-amber-600 uppercase">Grade Status</p>
+                            <p id="finalGradeBadge" class="text-xl sm:text-2xl font-extrabold text-amber-700 mt-1">---</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+                            <p class="text-xs font-bold text-slate-500 uppercase">Answered</p>
+                            <p id="finalAnsweredCount" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">70 / 70</p>
+                        </div>
+                    </div>
+
+                    <!-- Section Breakdown -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 mb-8">
+                        <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Section-by-Section Performance</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex justify-between items-center">
+                                <span class="font-semibold text-slate-600">Part I: True/False</span>
+                                <span id="part1Score" class="font-extrabold text-indigo-700">0 / 5</span>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex justify-between items-center">
+                                <span class="font-semibold text-slate-600">Part II: Matching</span>
+                                <span id="part2Score" class="font-extrabold text-amber-600">0 / 5</span>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex justify-between items-center">
+                                <span class="font-semibold text-slate-600">Part III: Multiple-Choice</span>
+                                <span id="part3Score" class="font-extrabold text-emerald-600">0 / 60</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Primary Actions: Send Score via Email & Teacher Dashboard -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button onclick="sendScoreViaEmail()"
+                            class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-rose-600/20 flex items-center justify-center gap-2.5 transition cursor-pointer">
+                            <i class="fa-solid fa-envelope-circle-check text-lg"></i>
+                            <span>Send Score via Email (mesayferedegn2@gmail.com)</span>
+                        </button>
+
+                        <button onclick="openTeacherDashboard()"
+                            class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer">
+                            <i class="fa-solid fa-table-list text-amber-400"></i>
+                            <span>View Teacher Dashboard</span>
+                        </button>
+
+                        <button onclick="reviewQuiz()"
+                            class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-sm sm:text-base border border-indigo-200 flex items-center justify-center gap-2 transition cursor-pointer">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Review Answers</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         MODAL: TEACHER RESULTS & NOTIFICATION DASHBOARD
+         ========================================================= -->
+    <div id="teacherModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden border border-slate-200">
+            <div class="bg-slate-900 text-white px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center font-extrabold text-lg">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold">Teacher Results &amp; Notification Dashboard</h3>
+                        <p class="text-xs text-slate-400">Grade 7 PVA &bull; Unit 1 Examination Records &bull; Target Email: mesayferedegn2@gmail.com</p>
+                    </div>
+                </div>
+                <button onclick="closeTeacherDashboard()" class="text-slate-400 hover:text-white text-xl p-2 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto flex-1 space-y-5">
+                <!-- Summary Stats -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4">
+                        <span class="text-xs font-bold text-indigo-600 uppercase">Total Submissions</span>
+                        <p id="dashTotalStudents" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4">
+                        <span class="text-xs font-bold text-emerald-600 uppercase">Class Average Score</span>
+                        <p id="dashAvgScore" class="text-2xl font-extrabold text-emerald-700 mt-1">0%</p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-100 rounded-2xl p-4">
+                        <span class="text-xs font-bold text-amber-600 uppercase">Highest Score</span>
+                        <p id="dashHighScore" class="text-2xl font-extrabold text-amber-700 mt-1">0 / 70</p>
+                    </div>
+                </div>
+
+                <!-- Student Records Table -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 text-xs uppercase font-bold border-b border-slate-200">
+                                    <th class="py-3.5 px-4">Student Name</th>
+                                    <th class="py-3.5 px-4">ID Number</th>
+                                    <th class="py-3.5 px-4">Part I / II / III</th>
+                                    <th class="py-3.5 px-4">Total Score</th>
+                                    <th class="py-3.5 px-4">Submitted At</th>
+                                    <th class="py-3.5 px-4 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacherTableBody" class="divide-y divide-slate-100">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <button onclick="clearTeacherRecords()" class="text-xs font-bold text-rose-600 hover:text-rose-700 px-3 py-2 rounded-lg hover:bg-rose-50 transition cursor-pointer">
+                    <i class="fa-solid fa-trash-can mr-1"></i> Clear Stored Records
+                </button>
+                <div class="flex items-center gap-2">
+                    <button onclick="exportRecordsCSV()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer">
+                        <i class="fa-solid fa-file-csv mr-1"></i> Export CSV
+                    </button>
+                    <button onclick="closeTeacherDashboard()" class="px-5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-white hover:bg-slate-700 transition cursor-pointer">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT APPLICATION LOGIC & COMPLETE 70-ITEM QUESTION BANK
+         ========================================================= -->
+    <script>
+        // Complete 70-Item Question Bank from Grade 7 PVA Unit One: Artistic Perceptions
+        const quizData = [
+            // =========================================================
+            // PART I: TRUE OR FALSE ITEMS (Items 1 - 5)
+            // =========================================================
+            {
+                id: 1,
+                part: "Part I • True or False",
+                type: "tf",
+                question: "1. St. Yared introduced Ethiopian church music in the sixth century AD along with the three melodic styles known as Geeze, Ezeil, and Array.",
+                options: [
+                    { key: "True", text: "True" },
+                    { key: "False", text: "False" }
+                ],
+                correct: "True",
+                explanationEn: "This statement is TRUE. St. Yared, recognized as the father of Ethiopian Orthodox Church music, developed Ethiopia's indigenous musical notation and three melodic modes—Geeze (simple/ordinary chant), Ezeil (moderate/solemn chant), and Array (joyful/festive chant)—during the sixth century AD.",
+                explanationAm: "ይህ ዓረፍተ ነገር እውነት (True) ነው። የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተክርስቲያን ዜማ መሥራች የሆኑት ቅዱስ ያሬድ በ6ኛው መቶ ክፍለ ዘመን ዓ.ም ግእዝ፣ ዕዝል እና አራራይ የተባሉትን ሦስት የዜማ ስልቶች ከነምልክቶቻቸው አስተዋውቀዋል።"
+            },
+            {
+                id: 2,
+                part: "Part I • True or False",
+                type: "tf",
+                question: "2. Southern Ethiopian traditional dances, such as that of the Wolayita people, emphasize upper-body shoulder shaking rather than lower-body waist and haunch movements.",
+                options: [
+                    { key: "True", text: "True" },
+                    { key: "False", text: "False" }
+                ],
+                correct: "False",
+                explanationEn: "This statement is FALSE. Unlike Northern Ethiopian dances (such as Amhara Eskesta) that focus on upper-body movements of the neck, shoulders, and chest, Southern Ethiopian dances like the Wolayita dance emphasize lower-body movements, particularly rhythmic swinging and twisting of the waist and haunches.",
+                explanationAm: "ይህ ዓረፍተ ነገር ሐሰት (False) ነው። እንደ አማራ እስክስታ ያሉ የሰሜን ኢትዮጵያ ጭፈራዎች በላይኛው የሰውነት ክፍል (አንገት፣ ትከሻ እና ደረት) ላይ ሲያተኩሩ፣ የደቡብ ኢትዮጵያ ጭፈራዎች (ለምሳሌ የወላይታ ጭፈራ) ግን በታችኛው የሰውነት ክፍል ማለትም በወገብ እና በዳሌ እንቅስቃሴ ላይ ያተኩራሉ።"
+            },
+            {
+                id: 3,
+                part: "Part I • True or False",
+                type: "tf",
+                question: "3. Hager Fikir Theatre was established in 1935 to inspire Ethiopian patriotism against the impending Italian invasion.",
+                options: [
+                    { key: "True", text: "True" },
+                    { key: "False", text: "False" }
+                ],
+                correct: "True",
+                explanationEn: "This statement is TRUE. Founded in 1935 by Mekonnen Habtewold as 'Hager Fikir Maheber' (Association for the Love of the Motherland), its initial open-air productions at Menelik Square were created to unite Ethiopians and arouse patriotic courage against the Fascist Italian invasion.",
+                explanationAm: "ይህ ዓረፍተ ነገር እውነት (True) ነው። ሀገር ፍቅር ቴአትር (ሀገር ፍቅር ማኅበር) በ1927 ዓ.ም (1935 እ.ኤ.አ) በመኮንን ሀብተወልድ የተመሠረተው የጣሊያን ወረራን ለመመከት የኢትዮጵያውያንን የሀገር ፍቅር እና አርበኝነት ስሜት ለማነሳሳት ነበር።"
+            },
+            {
+                id: 4,
+                part: "Part I • True or False",
+                type: "tf",
+                question: "4. Secondary colors—orange, green, and purple—are created by mixing equal parts of a primary color and a tertiary color.",
+                options: [
+                    { key: "True", text: "True" },
+                    { key: "False", text: "False" }
+                ],
+                correct: "False",
+                explanationEn: "This statement is FALSE. Secondary colors (orange, green, and purple) are created by mixing equal parts of TWO PRIMARY colors (red + yellow = orange; yellow + blue = green; red + blue = purple). Mixing a primary color with a secondary color creates tertiary colors.",
+                explanationAm: "ይህ ዓረፍተ ነገር ሐሰት (False) ነው። ሁለተኛ ደረጃ ቀለማት (ብርቱካናማ፣ አረንጓዴ እና ወይን ጠጅ) የሚፈጠሩት ሁለት መሠረታዊ (Primary) ቀለማትን በእኩል መጠን በመቀላቀል ነው እንጂ መሠረታዊ እና ሦስተኛ ደረጃ ቀለማትን በመቀላቀል አይደለም።"
+            },
+            {
+                id: 5,
+                part: "Part I • True or False",
+                type: "tf",
+                question: "5. Two-dimensional works of art exist on a flat surface, meaning any appearance of three-dimensional depth is created as an artistic illusion.",
+                options: [
+                    { key: "True", text: "True" },
+                    { key: "False", text: "False" }
+                ],
+                correct: "True",
+                explanationEn: "This statement is TRUE. Two-dimensional artworks (such as drawings, paintings, and photographs) only have height and width on a flat plane; artists use perspective, shading, and overlapping as visual 'tricks' to create the illusion of depth.",
+                explanationAm: "ይህ ዓረፍተ ነገር እውነት (True) ነው። ባለ ሁለት ገጽታ (2D) የሥነ-ጥበብ ሥራዎች ጠፍጣፋ ወለል ላይ የሚሠሩ በመሆናቸው ጥልቀት (ባለ ሦስት ገጽታ መምሰል) የሚፈጠረው በሥነ-ጥበባዊ ቅዠት ወይም ዘዴ (illusion) ነው።"
+            },
+
+            // =========================================================
+            // PART II: MATCHING ITEMS (Items 6 - 10)
+            // =========================================================
+            {
+                id: 6,
+                part: "Part II • Matching Items",
+                type: "matching",
+                question: "1. Match Description: The unique pentatonic modal system used in Ethiopian highland music consisting of modes like Tezeta and Bati.",
+                options: [
+                    { key: "A", text: "A. Eskesta" },
+                    { key: "B", text: "B. Fabula" },
+                    { key: "C", text: "C. Qenet" },
+                    { key: "D", text: "D. Value" },
+                    { key: "E", text: "E. Form" },
+                    { key: "F", text: "F. Manzuma" },
+                    { key: "G", text: "G. Texture" }
+                ],
+                correct: "C",
+                explanationEn: "The correct match is C (Qenet). Qenet (also spelled Kegnet) is the traditional five-note (pentatonic) scale system of Ethiopian highland music, comprising four major modes: Tezeta, Bati, Ambassel, and Anchihoye.",
+                explanationAm: "ትክክለኛው መልስ C (ቅኝት / Qenet) ነው። ቅኝት በኢትዮጵያ ደጋማ አካባቢዎች ባህላዊ ሙዚቃ ውስጥ የሚያገለግል ባለ አምስት ድምፅ (pentatonic) የሙዚቃ ስልት ሲሆን ትዝታ፣ ባቲ፣ አምባሰል እና አንቺሆዬ የተባሉ ዋና ዋና ቅኝቶች አሉት።"
+            },
+            {
+                id: 7,
+                part: "Part II • Matching Items",
+                type: "matching",
+                question: "2. Match Description: The traditional dance of the Amhara people featuring rhythmic movements of the neck, shoulder, and chest.",
+                options: [
+                    { key: "A", text: "A. Eskesta" },
+                    { key: "B", text: "B. Fabula" },
+                    { key: "C", text: "C. Qenet" },
+                    { key: "D", text: "D. Value" },
+                    { key: "E", text: "E. Form" },
+                    { key: "F", text: "F. Manzuma" },
+                    { key: "G", text: "G. Texture" }
+                ],
+                correct: "A",
+                explanationEn: "The correct match is A (Eskesta). Eskesta is the renowned folk dance of the Amhara region in Northern Ethiopia, characterized by intricate, rhythmic shaking and rolling of the shoulders, neck, and chest across regional styles like Gondar, Gojjam, Shoa, and Wollo.",
+                explanationAm: "ትክክለኛው መልስ A (እስክስታ / Eskesta) ነው። እስክስታ በሰሜን ኢትዮጵያ (አማራ ክልል) የሚታወቅ ባህላዊ ጭፈራ ሲሆን በአንገት፣ በትከሻ እና በደረት ምታዊ እንቅስቃሴ ይለያል።"
+            },
+            {
+                id: 8,
+                part: "Part II • Matching Items",
+                type: "matching",
+                question: "3. Match Description: The first original African satirical play in Amharic written by Fitawrari Teklehawariat Teklemariam.",
+                options: [
+                    { key: "A", text: "A. Eskesta" },
+                    { key: "B", text: "B. Fabula" },
+                    { key: "C", text: "C. Qenet" },
+                    { key: "D", text: "D. Value" },
+                    { key: "E", text: "E. Form" },
+                    { key: "F", text: "F. Manzuma" },
+                    { key: "G", text: "G. Texture" }
+                ],
+                correct: "B",
+                explanationEn: "The correct match is B (Fabula). Written around 1913 by Fitawrari Teklehawariat Teklemariam, 'Fabula' (Yawureoch Commedia / Comedy of Animals) was inspired by La Fontaine's fables and satirized contemporary Ethiopian administration.",
+                explanationAm: "ትክክለኛው መልስ B (ፋቡላ / Fabula) ነው። በ1913 ገደማ በፊታውራሪ ተክለሐዋርያት ተክለማርያም የተጻፈው 'ፋቡላ' (የአውሬዎች ኮሜዲ) በአማርኛ የተዘጋጀ የመጀመሪያው ዘመናዊ ተውኔት ነው።"
+            },
+            {
+                id: 9,
+                part: "Part II • Matching Items",
+                type: "matching",
+                question: "4. Match Description: An element of design that has three dimensions, distinguishing it from a flat two-dimensional shape.",
+                options: [
+                    { key: "A", text: "A. Eskesta" },
+                    { key: "B", text: "B. Fabula" },
+                    { key: "C", text: "C. Qenet" },
+                    { key: "D", text: "D. Value" },
+                    { key: "E", text: "E. Form" },
+                    { key: "F", text: "F. Manzuma" },
+                    { key: "G", text: "G. Texture" }
+                ],
+                correct: "E",
+                explanationEn: "The correct match is E (Form). In visual arts, Form refers to objects that possess three dimensions—height, width, and depth (such as cubes, spheres, and cylinders)—whereas Shape is flat and two-dimensional.",
+                explanationAm: "ትክክለኛው መልስ E (ቅርጽ / Form) ነው። በሥነ-ጥበብ ውስጥ ፎርም (Form) ቁመት፣ ስፋት እና ጥልቀት ያለው ባለ ሦስት ገጽታ (3D) አካል ሲሆን ጠፍጣፋ ከሆነው ባለ ሁለት ገጽታ ሼፕ (Shape) ይለያል።"
+            },
+            {
+                id: 10,
+                part: "Part II • Matching Items",
+                type: "matching",
+                question: "5. Match Description: The relative degree of lightness or darkness of a color or shaded area, also referred to as tone.",
+                options: [
+                    { key: "A", text: "A. Eskesta" },
+                    { key: "B", text: "B. Fabula" },
+                    { key: "C", text: "C. Qenet" },
+                    { key: "D", text: "D. Value" },
+                    { key: "E", text: "E. Form" },
+                    { key: "F", text: "F. Manzuma" },
+                    { key: "G", text: "G. Texture" }
+                ],
+                correct: "D",
+                explanationEn: "The correct match is D (Value). Value (also known as tone) describes how light or dark a color or surface is, ranging from pure white through middle grays to deep black.",
+                explanationAm: "ትክክለኛው መልስ D (ቫሊው / Value) ነው። ቫሊው (ወይም ቶን) የአንድ ቀለም ወይም ጥላ የብርሃን (መንጣት) እና የጨለማ (መጥቆር) መጠንን የሚያሳይ የዲዛይን መሠረታዊ አካል ነው።"
+            },
+
+            // =========================================================
+            // PART III: MULTIPLE-CHOICE ITEMS (Items 11 - 70, corresponding to Q1 - Q60)
+            // =========================================================
+            {
+                id: 11,
+                part: "Part III • Multiple-Choice (Q1)",
+                type: "mcq",
+                question: "1. What is the main title of Unit One in the Grade 7 Performing and Visual Arts textbook?",
+                options: [
+                    { key: "A", text: "A. Creative Expressions" },
+                    { key: "B", text: "B. Aesthetic Values" },
+                    { key: "C", text: "C. Artistic Perceptions" },
+                    { key: "D", text: "D. History and Culture" }
+                ],
+                correct: "C",
+                explanationEn: "Unit One is titled 'Artistic Perceptions'. It introduces students to the characteristics of Ethiopian traditional music, traditional dance techniques, theatre and film arts, and the basic elements of visual design.",
+                explanationAm: "ትክክለኛው መልስ C (Artistic Perceptions / ሥነ-ጥበባዊ ግንዛቤዎች) ነው። የ7ኛ ክፍል የክወና እና ዕይታዊ ጥበባት መጽሐፍ ምዕራፍ አንድ ስለ ኢትዮጵያ ባህላዊ ሙዚቃ፣ ጭፈራ፣ ቴአትር፣ ፊልም እና መሠረታዊ የዲዛይን አካላት ያስተምራል።"
+            },
+            {
+                id: 12,
+                part: "Part III • Multiple-Choice (Q2)",
+                type: "mcq",
+                question: "2. Which African country is noted in the textbook as the only one never to have been colonized?",
+                options: [
+                    { key: "A", text: "A. Ethiopia" },
+                    { key: "B", text: "B. Liberia" },
+                    { key: "C", text: "C. Ghana" },
+                    { key: "D", text: "D. Egypt" }
+                ],
+                correct: "A",
+                explanationEn: "Ethiopia is highlighted as the only African nation never to have been colonized, which enabled its indigenous folk music, ancient instruments, and cultural traditions to survive intact over thousands of years.",
+                explanationAm: "ትክክለኛው መልስ A (Ethiopia / ኢትዮጵያ) ነው። ኢትዮጵያ በአፍሪካ በቅኝ ግዛት ያልተገዛች ብቸኛ ሀገር በመሆኗ ጥንታዊ የሙዚቃ መሣሪያዎቿ እና ባህላዊ እሴቶቿ ሳይበረዙ ተጠብቀው ቆይተዋል።"
+            },
+            {
+                id: 13,
+                part: "Part III • Multiple-Choice (Q3)",
+                type: "mcq",
+                question: "3. Approximately how many ethnic groups does Ethiopia have, each with its own traditional music and sounds?",
+                options: [
+                    { key: "A", text: "A. Exactly 55 ethnic groups" },
+                    { key: "B", text: "B. Around 120 ethnic groups" },
+                    { key: "C", text: "C. More than 80 ethnic groups" },
+                    { key: "D", text: "D. Fewer than 40 ethnic groups" }
+                ],
+                correct: "C",
+                explanationEn: "Ethiopia is home to more than 80 diverse ethnic groups and nationalities, and each group possesses its own distinct traditional music, instruments, dances, and cultural expressions.",
+                explanationAm: "ትክክለኛው መልስ C (More than 80 ethnic groups / ከ80 በላይ ብሔረሰቦች) ነው። ኢትዮጵያ ከ80 በላይ ብሔር ብሔረሰቦች ያሏት ሲሆን እያንዳንዳቸው የራሳቸው የሆነ ባህላዊ ሙዚቃ እና ዜማ አላቸው።"
+            },
+            {
+                id: 14,
+                part: "Part III • Multiple-Choice (Q4)",
+                type: "mcq",
+                question: "4. During which century AD did Ethiopian music begin as a form of religious expression with the advent of the Ethiopian Orthodox Church?",
+                options: [
+                    { key: "A", text: "A. 6th century AD" },
+                    { key: "B", text: "B. 4th century AD" },
+                    { key: "C", text: "C. 10th century AD" },
+                    { key: "D", text: "D. 1st century AD" }
+                ],
+                correct: "B",
+                explanationEn: "Ethiopian formal music originated as a form of religious expression during the 4th century AD alongside the introduction and establishment of the Ethiopian Orthodox Church.",
+                explanationAm: "ትክክለኛው መልስ B (4th century AD / በ4ኛው መቶ ክፍለ ዘመን ዓ.ም) ነው። የኢትዮጵያ ሙዚቃ በሃይማኖታዊ መገለጫነት የጀመረው በ4ኛው መቶ ክፍለ ዘመን የኢትዮጵያ ኦርቶዶክስ ቤተክርስቲያን መመሥረትን ተከትሎ ነው።"
+            },
+            {
+                id: 15,
+                part: "Part III • Multiple-Choice (Q5)",
+                type: "mcq",
+                question: "5. Who is recognized as the father of Ethiopian Church music who created its unique three melodic styles?",
+                options: [
+                    { key: "A", text: "A. Yoftahe Nigusse" },
+                    { key: "B", text: "B. Franz Zelwecker" },
+                    { key: "C", text: "C. Kebede Mikael" },
+                    { key: "D", text: "D. St. Yared" }
+                ],
+                correct: "D",
+                explanationEn: "St. Yared is celebrated as the father of Ethiopian Church music. In the 6th century, he composed sacred hymns and established the three melodic styles (Geeze, Ezeil, and Array) that are still practiced today.",
+                explanationAm: "ትክክለኛው መልስ D (St. Yared / ቅዱስ ያሬድ) ነው። ቅዱስ ያሬድ የኢትዮጵያ ቤተክርስቲያን ዜማ አባት ሲሆን እስከ ዛሬ ድረስ የሚዘመሩትን ሦስቱን የዜማ ስልቶች ፈጥሯል።"
+            },
+            {
+                id: 16,
+                part: "Part III • Multiple-Choice (Q6)",
+                type: "mcq",
+                question: "6. Which northeastern Ethiopian city is home to the development of the Muslim musical form called Manzuma?",
+                options: [
+                    { key: "A", text: "A. Wollo" },
+                    { key: "B", text: "B. Gondar" },
+                    { key: "C", text: "C. Wolayita" },
+                    { key: "D", text: "D. Axum" }
+                ],
+                correct: "A",
+                explanationEn: "Wollo, located in northeastern Ethiopia, is the birthplace of Manzuma—a devotional Muslim musical and poetic tradition that later spread across many regions of Ethiopia.",
+                explanationAm: "ትክክለኛው መልስ A (Wollo / ወሎ) ነው። በሰሜን ምሥራቅ ኢትዮጵያ የምትገኘው ወሎ 'መንዙማ' የተባለው የሙስሊም ሃይማኖታዊ ዜማ የፈለቀባት እና ወደ ሌሎች የሀገሪቱ ክፍሎች የተስፋፋባት ቦታ ናት።"
+            },
+            {
+                id: 17,
+                part: "Part III • Multiple-Choice (Q7)",
+                type: "mcq",
+                question: "7. What are traditional minstrels in the Ethiopian Highlands called?",
+                options: [
+                    { key: "A", text: "A. Kegnets" },
+                    { key: "B", text: "B. Ager Fikir" },
+                    { key: "C", text: "C. Lalibelotch" },
+                    { key: "D", text: "D. Azmaris" }
+                ],
+                correct: "D",
+                explanationEn: "In the Ethiopian Highlands, traditional poet-musicians or minstrels who improvise witty verses accompanied by the masinko (one-stringed fiddle) are called 'Azmaris'.",
+                explanationAm: "ትክክለኛው መልስ D (Azmaris / አዝማሪዎች) ነው። በኢትዮጵያ ደጋማ አካባቢዎች በማሲንቆ በመታገዝ ግጥምና ዜማ እየፈጠሩ የሚጫወቱ ባህላዊ ሙዚቀኞች 'አዝማሪዎች' ይባላሉ።"
+            },
+            {
+                id: 18,
+                part: "Part III • Multiple-Choice (Q8)",
+                type: "mcq",
+                question: "8. What is the name of the unique pentatonic modal system employed in Ethiopian traditional music?",
+                options: [
+                    { key: "A", text: "A. Solfeggio" },
+                    { key: "B", text: "B. Qenet (Kegnet)" },
+                    { key: "C", text: "C. Eskesta" },
+                    { key: "D", text: "D. Fabula" }
+                ],
+                correct: "B",
+                explanationEn: "Ethiopian music utilizes 'Qenet' (also written 'Kegnet'), a unique five-note (pentatonic) modal scale system characterized by wide intervals between notes.",
+                explanationAm: "ትክክለኛው መልስ B (Qenet / ቅኝት) ነው። ቅኝት በኢትዮጵያ ባህላዊ ሙዚቃ ውስጥ የሚሠራበት ልዩ ባለ አምስት ድምፅ (pentatonic) የሙዚቃ ስኬል ሥርዓት ነው።"
+            },
+            {
+                id: 19,
+                part: "Part III • Multiple-Choice (Q9)",
+                type: "mcq",
+                question: "9. Which of the following are the four main modes of Ethiopian 'qenet'?",
+                options: [
+                    { key: "A", text: "A. Anchihoye, Gondar, Gojjam, and Shoa" },
+                    { key: "B", text: "B. Bati, Dorze, Manzuma, and Wollo" },
+                    { key: "C", text: "C. Tezeta, Bati, Ambassel, and Anchihoye" },
+                    { key: "D", text: "D. Geeze, Ezeil, Array, and Tezeta" }
+                ],
+                correct: "C",
+                explanationEn: "The four foundational modes of Ethiopian qenet are Tezeta, Bati, Ambassel, and Anchihoye (along with variations such as Tezeta minor, Bati major, and Bati minor).",
+                explanationAm: "ትክክለኛው መልስ C (Tezeta, Bati, Ambassel, and Anchihoye / ትዝታ፣ ባቲ፣ አምባሰል እና አንቺሆዬ) ነው። እነዚህ አራቱ የኢትዮጵያ ሙዚቃ ዋና ዋና ቅኝቶች ናቸው።"
+            },
+            {
+                id: 20,
+                part: "Part III • Multiple-Choice (Q10)",
+                type: "mcq",
+                question: "10. What is the literal meaning of the Amharic word 'Tizita'?",
+                options: [
+                    { key: "A", text: "A. Celebration" },
+                    { key: "B", text: "B. Memory" },
+                    { key: "C", text: "C. Victory" },
+                    { key: "D", text: "D. Harmony" }
+                ],
+                correct: "B",
+                explanationEn: "'Tizita' (or Tezeta) is an Amharic word meaning 'memory' or 'nostalgia'. Songs composed in the Tizita mode often express deep reflection on past events, love, and longing.",
+                explanationAm: "ትክክለኛው መልስ B (Memory / ትውስታ) ነው። 'ትዝታ' የሚለው የአማርኛ ቃል ትርጉሙ ትውስታ ወይም ያለፈ ነገርን ማስታወስ ማለት ሲሆን በዚህ ቅኝት የሚዘፈኑ ዘፈኖች ጥልቅ ስሜትን ይገልጻሉ።"
+            },
+            {
+                id: 21,
+                part: "Part III • Multiple-Choice (Q11)",
+                type: "mcq",
+                question: "11. Which Western musical genre are Tizita folk songs usually compared with?",
+                options: [
+                    { key: "A", text: "A. The blues" },
+                    { key: "B", text: "B. Classical opera" },
+                    { key: "C", text: "C. Electronic dance" },
+                    { key: "D", text: "D. Heavy metal" }
+                ],
+                correct: "A",
+                explanationEn: "Because of their soulful, emotional, and nostalgic character, Ethiopian Tizita folk songs are frequently compared to 'the blues' in Western music.",
+                explanationAm: "ትክክለኛው መልስ A (The blues / ብሉዝ) ነው። የትዝታ ዘፈኖች ባላቸው ጥልቅ ስሜታዊ እና የናፍቆት ባህሪ ምክንያት በምዕራባውያን ሙዚቃ ውስጥ 'ብሉዝ' (Blues) ከሚባለው የሙዚቃ ስልት ጋር ይነጻጸራሉ።"
+            },
+            {
+                id: 22,
+                part: "Part III • Multiple-Choice (Q12)",
+                type: "mcq",
+                question: "12. What are the three melodic styles introduced by St. Yared in the sixth century?",
+                options: [
+                    { key: "A", text: "A. Tezeta, Bati, and Ambassel" },
+                    { key: "B", text: "B. Geeze, Ezeil, and Array" },
+                    { key: "C", text: "C. Gondar, Gojjam, and Wollo" },
+                    { key: "D", text: "D. Monophonic, Heterophonic, and Polyphonic" }
+                ],
+                correct: "B",
+                explanationEn: "St. Yared introduced three sacred melodic styles with corresponding musical notation symbols: Geeze, Ezeil, and Array.",
+                explanationAm: "ትክክለኛው መልስ B (Geeze, Ezeil, and Array / ግእዝ፣ ዕዝል እና አራራይ) ነው። ቅዱስ ያሬድ በ6ኛው መቶ ክፍለ ዘመን እነዚህን ሦስት የዜማ ስልቶች ከነምልክቶቻቸው አዘጋጅቷል።"
+            },
+            {
+                id: 23,
+                part: "Part III • Multiple-Choice (Q13)",
+                type: "mcq",
+                question: "13. While Ethiopian music is generally heterophonic or monophonic, which southern group is known for using a polyphonic style?",
+                options: [
+                    { key: "A", text: "A. Somali" },
+                    { key: "B", text: "B. Harari" },
+                    { key: "C", text: "C. Dorze" },
+                    { key: "D", text: "D. Tigray" }
+                ],
+                correct: "C",
+                explanationEn: "Most Ethiopian music is monophonic or heterophonic, but the Dorze people in Southern Ethiopia are renowned for their intricate polyphonic vocal singing style.",
+                explanationAm: "ትክክለኛው መልስ C (Dorze / ዶርዜ) ነው። አብዛኛው የኢትዮጵያ ሙዚቃ ነጠላ ዜማዊ (monophonic/heterophonic) ቢሆንም በደቡብ ኢትዮጵያ የሚገኙት የዶርዜ ሕዝቦች ግን ባለብዙ ድምፅ (polyphonic) የአዘፋፈን ስልት አላቸው።"
+            },
+            {
+                id: 24,
+                part: "Part III • Multiple-Choice (Q14)",
+                type: "mcq",
+                question: "14. During whose diplomatic tour to Jerusalem in 1924 was a marching band of young Armenian orphans brought to Ethiopia to form a military music band?",
+                options: [
+                    { key: "A", text: "A. Emperor Haile Selassie" },
+                    { key: "B", text: "B. Emperor Menelik II" },
+                    { key: "C", text: "C. Fitawrari Tekle Hawariat" },
+                    { key: "D", text: "D. Ras Bitwoded Mekonnen" }
+                ],
+                correct: "A",
+                explanationEn: "During his 1924 pilgrimage and diplomatic tour via Jerusalem, Ras Tafari (later Emperor Haile Selassie I) was impressed by a marching band of 40 young Armenian orphans and arranged for them to come to Ethiopia to form the country's first modern brass military band.",
+                explanationAm: "ትክክለኛው መልስ A (Emperor Haile Selassie / ቀዳማዊ ኃይለ ሥላሴ) ነው። በ1924 እ.ኤ.አ ወደ እየሩሳሌም ባደረጉት ጉዞ ወቅት የአርመን ወጣቶች የሙዚቃ ባንድን ተመልክተው ወደ ኢትዮጵያ በማምጣት ዘመናዊ የወታደራዊ ሙዚቃ ባንድ እንዲመሠረት አድርገዋል።"
+            },
+            {
+                id: 25,
+                part: "Part III • Multiple-Choice (Q15)",
+                type: "mcq",
+                question: "15. Where and when did Addis Ababa first begin paying salaries to musicians as a recognized profession?",
+                options: [
+                    { key: "A", text: "A. In 1955 E.C. at National Theatre" },
+                    { key: "B", text: "B. In 1934 E.C. at Hager Feker" },
+                    { key: "C", text: "C. In 1978 E.C. at Addis Ababa University" },
+                    { key: "D", text: "D. In 1924 E.C. at Menelik II School" }
+                ],
+                correct: "B",
+                explanationEn: "Addis Ababa began paying regular salaries to musicians for the first time in 1934 E.C. at Hager Feker, marking an important milestone in recognizing music as a respected profession.",
+                explanationAm: "ትክክለኛው መልስ B (In 1934 E.C. at Hager Feker / በ1934 ዓ.ም በሀገር ፍቅር) ነው። በአዲስ አበባ ለመጀመሪያ ጊዜ ሙዚቃ እንደ ሙያ ተቆጥሮ ለሙዚቀኞች ደመወዝ መከፈል የጀመረው በ1934 ዓ.ም በሀገር ፍቅር ቴአትር ነው።"
+            },
+            {
+                id: 26,
+                part: "Part III • Multiple-Choice (Q16)",
+                type: "mcq",
+                question: "16. Which of the following areas belongs to the Northern Ethiopian music geographical category?",
+                options: [
+                    { key: "A", text: "A. Harar, Somali, and Afar" },
+                    { key: "B", text: "B. Gambella, Bale, and Gamo Gofa" },
+                    { key: "C", text: "C. Wolayita, Sidama, and Konso" },
+                    { key: "D", text: "D. Gondar, Gojjam, Tigray, and Wollo" }
+                ],
+                correct: "D",
+                explanationEn: "The Northern Ethiopian music category includes Gondar, Gojjam, Tigray, Shoa, Wollo, Gurage, and Welega, sharing similar instruments and Orthodox church melodic influences.",
+                explanationAm: "ትክክለኛው መልስ D (Gondar, Gojjam, Tigray, and Wollo / ጎንደር፣ ጎጃም፣ ትግራይ እና ወሎ) ነው። እነዚህ አካባቢዎች በሰሜን ኢትዮጵያ የሙዚቃ ምድብ ውስጥ የሚካተቱ ሲሆኑ ተመሳሳይ የሙዚቃ መሣሪያዎችና የዜማ ባህሪ አላቸው።"
+            },
+            {
+                id: 27,
+                part: "Part III • Multiple-Choice (Q17)",
+                type: "mcq",
+                question: "17. Which regions belong to the Eastern Ethiopia and surrounding geographical music category?",
+                options: [
+                    { key: "A", text: "A. Wolayita, Kefa, and Sidama" },
+                    { key: "B", text: "B. Gondar, Shoa, and Welega" },
+                    { key: "C", text: "C. Harar Oromo, Harari, Somali, Afar, and Bale" },
+                    { key: "D", text: "D. Tigray, Gurage, and Gojjam" }
+                ],
+                correct: "C",
+                explanationEn: "Eastern Ethiopia and surrounding musical traditions encompass Harar Oromo, Harari, Somali, Afar, and Bale, reflecting the rich cultural and Islamic musical heritage of the region.",
+                explanationAm: "ትክክለኛው መልስ C (Harar Oromo, Harari, Somali, Afar, and Bale / የሐረር ኦሮሞ፣ ሐረሪ፣ ሶማሌ፣ አፋር እና ባሌ) ነው። እነዚህ በምሥራቅ ኢትዮጵያ እና አካባቢው የሙዚቃ ምድብ ውስጥ ይገኛሉ።"
+            },
+            {
+                id: 28,
+                part: "Part III • Multiple-Choice (Q18)",
+                type: "mcq",
+                question: "18. How far back does Ethiopia's folk dance history date, making it a symbol of its mosaic culture?",
+                options: [
+                    { key: "A", text: "A. 500 years" },
+                    { key: "B", text: "B. 1,200 years" },
+                    { key: "C", text: "C. 3,000 years" },
+                    { key: "D", text: "D. 5,000 years" }
+                ],
+                correct: "C",
+                explanationEn: "Ethiopia's traditional folk dance heritage dates back 3,000 years, standing as a living symbol of the country's diverse mosaic culture.",
+                explanationAm: "ትክክለኛው መልስ C (3,000 years / 3,000 ዓመታት) ነው። የኢትዮጵያ ባህላዊ ጭፈራ ታሪክ ወደ 3,000 ዓመታት ወደኋላ የሚቆጠር ሲሆን የሀገሪቱን ብዝኃ-ባህል ያንጸባርቃል።"
+            },
+            {
+                id: 29,
+                part: "Part III • Multiple-Choice (Q19)",
+                type: "mcq",
+                question: "19. How is the traditional dance of the Tigray people characterized?",
+                options: [
+                    { key: "A", text: "A. By marathon-like foot stamping while wearing pants" },
+                    { key: "B", text: "B. By two-beat drum rhythms danced in a circle with delicate neck and shoulder movements" },
+                    { key: "C", text: "C. By swinging and twisting the haunches rhythmically" },
+                    { key: "D", text: "D. By rapid waist spinning using cowrie-decorated fringes" }
+                ],
+                correct: "B",
+                explanationEn: "The traditional dance of Tigray is characterized by distinctive two-beat drum rhythms where dancers move in a circle, incorporating delicate neck motions, rhythmic shoulder movements, and jumping steps.",
+                explanationAm: "ትክክለኛው መልስ B ነው። የትግራይ ባህላዊ ጭፈራ በሁለት ምት የከበሮ ሪትም ታጅቦ በክብ በመዞር፣ ለስላሳ የአንገትና የትከሻ እንቅስቃሴዎችን እንዲሁም የመዝለል እርምጃዎችን በማካተት ይታወቃል።"
+            },
+            {
+                id: 30,
+                part: "Part III • Multiple-Choice (Q20)",
+                type: "mcq",
+                question: "20. What is the famous traditional dance of the Amhara people in Northern Ethiopia called?",
+                options: [
+                    { key: "A", text: "A. Eskesta" },
+                    { key: "B", text: "B. Manzuma" },
+                    { key: "C", text: "C. Fukera" },
+                    { key: "D", text: "D. Seleme" }
+                ],
+                correct: "A",
+                explanationEn: "The traditional dance of the Amhara people is called 'Eskesta', renowned across Ethiopia and the world for its expressive shoulder, neck, and chest articulations.",
+                explanationAm: "ትክክለኛው መልስ A (Eskesta / እስክስታ) ነው። በሰሜን ኢትዮጵያ የአማራ ሕዝብ ታዋቂ ባህላዊ ጭፈራ 'እስክስታ' ይባላል።"
+            },
+            {
+                id: 31,
+                part: "Part III • Multiple-Choice (Q21)",
+                type: "mcq",
+                question: "21. Which parts of the body are primarily emphasized in the Amhara 'Eskesta' dance?",
+                options: [
+                    { key: "A", text: "A. Waist, knees, and ankles" },
+                    { key: "B", text: "B. Hips, toes, and elbows" },
+                    { key: "C", text: "C. Neck, shoulder, and chest" },
+                    { key: "D", text: "D. Wrists, fingers, and waist" }
+                ],
+                correct: "C",
+                explanationEn: "Eskesta centers on the upper torso, requiring rapid, rhythmic, and controlled isolations of the neck, shoulders, and chest.",
+                explanationAm: "ትክክለኛው መልስ C (Neck, shoulder, and chest / አንገት፣ ትከሻ እና ደረት) ነው። የአማራ እስክስታ በዋናነት በአንገት፣ በትከሻ እና በደረት እንቅስቃሴዎች ላይ ያተኩራል።"
+            },
+            {
+                id: 32,
+                part: "Part III • Multiple-Choice (Q22)",
+                type: "mcq",
+                question: "22. In the Somali traditional dance, how do women perform?",
+                options: [
+                    { key: "A", text: "A. With their hair covered with a scarf and spreading their long skirts like a butterfly" },
+                    { key: "B", text: "B. Wearing leather two-piece costumes decorated with shells" },
+                    { key: "C", text: "C. Hurling a fringe decorated with cowrie shells" },
+                    { key: "D", text: "D. Wearing pants and jumping continuously like marathon runners" }
+                ],
+                correct: "A",
+                explanationEn: "In Somali traditional dance in eastern Ethiopia, women dance gracefully with their hair covered by a scarf while spreading their long, colorful skirts wide like butterfly wings.",
+                explanationAm: "ትክክለኛው መልስ A ነው። በሶማሌ ባህላዊ ጭፈራ ሴቶች ፀጉራቸውን በሻሽ ሸፍነው ረጃጅም ቀሚሶቻቸውን እንደ ቢራቢሮ ክንፍ በመዘርጋት በውበት ይጨፍራሉ።"
+            },
+            {
+                id: 33,
+                part: "Part III • Multiple-Choice (Q23)",
+                type: "mcq",
+                question: "23. In Shoa Oromo traditional dance, what do men wear on their heads and carry during the performance?",
+                options: [
+                    { key: "A", text: "A. A silk scarf and a tambourine" },
+                    { key: "B", text: "B. A metal helmet and a shield" },
+                    { key: "C", text: "C. A woven basket and a prayer stick" },
+                    { key: "D", text: "D. Fur skin like a lion's mane on the head and a stick" }
+                ],
+                correct: "D",
+                explanationEn: "In Shoa Oromo traditional dance, men wear a headdress made of fur resembling a lion's mane and hold a traditional stick while executing energetic leaps and rhythmic foot stamps.",
+                explanationAm: "ትክክለኛው መልስ D ነው። በሸዋ ኦሮሞ ባህላዊ ጭፈራ ወንዶች የአንበሳ ጋማ የሚመስል ፀጉር (ጎፈር) ራሳቸው ላይ በማድረግ እና ዱላ በመያዝ ይጨፍራሉ።"
+            },
+            {
+                id: 34,
+                part: "Part III • Multiple-Choice (Q24)",
+                type: "mcq",
+                question: "24. What is a distinctive feature of women's movement in Shoa Oromo dance?",
+                options: [
+                    { key: "A", text: "A. Slow walking in a circle with hands on the waist" },
+                    { key: "B", text: "B. Stooping low and shaking the chest" },
+                    { key: "C", text: "C. Agile spinning of the waist with cowrie fringes" },
+                    { key: "D", text: "D. Very fast and sharp neck motion" }
+                ],
+                correct: "D",
+                explanationEn: "Women in Shoa Oromo dance are famous for their extraordinary, very fast, and sharp rolling neck motions while wearing shell-decorated leather attire.",
+                explanationAm: "ትክክለኛው መልስ D (Very fast and sharp neck motion / እጅግ ፈጣን እና ስል የሆነ የአንገት እንቅስቃሴ) ነው። በሸዋ ኦሮሞ ጭፈራ ሴቶች በሚያስደንቅ ፍጥነት አንገታቸውን በማሽከርከር ይታወቃሉ።"
+            },
+            {
+                id: 35,
+                part: "Part III • Multiple-Choice (Q25)",
+                type: "mcq",
+                question: "25. How is the traditional dance of the Gurage people described in terms of energy and attire?",
+                options: [
+                    { key: "A", text: "A. Upbeat fast-tempo steps without rest like a marathon runner, with women wearing pants and head scarves" },
+                    { key: "B", text: "B. Gentle swaying of the upper torso with long flowing skirts" },
+                    { key: "C", text: "C. Slow circular walking with hands resting on the waist" },
+                    { key: "D", text: "D. Seated hand-clapping accompanied by church drums" }
+                ],
+                correct: "A",
+                explanationEn: "Reflecting the hardworking spirit of the Gurage people, both men and women perform rapid, continuous footwork without rest like marathon runners, with women wearing pants and head scarves to facilitate the fast tempo.",
+                explanationAm: "ትክክለኛው መልስ A ነው። የጉራጌ ሕዝብ ጭፈራ ታታሪነታቸውን የሚያንጸባርቅ ሲሆን ሴቶች ሱሪ ለብሰውና ሻሽ አስረው ወንዶችና ሴቶች ያለዕረፍት እንደ ማራቶን ሯጭ በፈጣን ምት ይጨፍራሉ።"
+            },
+            {
+                id: 36,
+                part: "Part III • Multiple-Choice (Q26)",
+                type: "mcq",
+                question: "26. What distinguishes the traditional dance of the Wolayita people in Southern Ethiopia?",
+                options: [
+                    { key: "A", text: "A. Fast, sharp neck rolling to the left" },
+                    { key: "B", text: "B. Two-beat circular jumping steps" },
+                    { key: "C", text: "C. Vigorous shaking of the shoulders and chest" },
+                    { key: "D", text: "D. Distinctive movement of the waist and rhythmic swinging and twisting of the haunches" }
+                ],
+                correct: "D",
+                explanationEn: "Living in Southern Ethiopia, the Wolayita people perform a lively dance distinguished by expressive waist movements and rhythmic swinging, twisting, and waggling of the haunches.",
+                explanationAm: "ትክክለኛው መልስ D ነው። በደቡብ ኢትዮጵያ የሚኖሩት የወላይታ ሕዝቦች ጭፈራ በልዩ የወገብ እና የዳሌ ምታዊ መወዛወዝ እንቅስቃሴ ይታወቃል።"
+            },
+            {
+                id: 37,
+                part: "Part III • Multiple-Choice (Q27)",
+                type: "mcq",
+                question: "27. Where is the Gambella region located, and what characterizes its traditional dance?",
+                options: [
+                    { key: "A", text: "A. Central Ethiopia; characterized by lion-mane headdresses" },
+                    { key: "B", text: "B. Northern Ethiopia; characterized by Eskesta shoulder shaking" },
+                    { key: "C", text: "C. Western Ethiopia near the Sudanese border; characterized by agile spin of the waist and women hurling a cowrie-decorated fringe" },
+                    { key: "D", text: "D. Eastern Ethiopia; characterized by butterfly-like skirt spreading" }
+                ],
+                correct: "C",
+                explanationEn: "Gambella is situated in western Ethiopia near the Sudanese border. Its dance features an agile spin of the waist, with women hurling cowrie-decorated fringes that produce a distinctive rhythmic sound.",
+                explanationAm: "ትክክለኛው መልስ C ነው። ጋምቤላ በምዕራብ ኢትዮጵያ በሱዳን ድንበር አቅራቢያ የሚገኝ ክልል ሲሆን ጭፈራው በፈጣን የወገብ እሽክርክሪት እና ሴቶች በዛጎል (cowrie) ያጌጠ ዘርፍ በማወዛወዝ ልዩ ድምፅ እየፈጠሩ በመጨፈር ይታወቃል።"
+            },
+            {
+                id: 38,
+                part: "Part III • Multiple-Choice (Q28)",
+                type: "mcq",
+                question: "28. Which military and police orchestras were formed between 1935 and 1947 that helped make music a viable career in Ethiopia?",
+                options: [
+                    { key: "A", text: "A. Izra Folk Group, Yared Orchestra, and Dawit Pop Orchestra" },
+                    { key: "B", text: "B. Meder Tor Orchestra, Police Serawit, and Kibur Zebegna" },
+                    { key: "C", text: "C. Hager Fikir Band, Cinema Marconi, and Seytan Bet" },
+                    { key: "D", text: "D. Axumite Choir, Menelik Band, and Ras Orchestra" }
+                ],
+                correct: "B",
+                explanationEn: "The establishment of the Meder Tor (Ground Force) Orchestra in 1935, Police Serawit in 1936, and Kibur Zebegna (Imperial Bodyguard) in 1947 provided stable careers and income for Ethiopian musicians.",
+                explanationAm: "ትክክለኛው መልስ B (Meder Tor Orchestra, Police Serawit, and Kibur Zebegna / የምድር ጦር ኦርኬስትራ፣ ፖሊስ ሠራዊት እና ክቡር ዘበኛ) ነው። እነዚህ ተቋማት ለኢትዮጵያ ሙዚቀኞች ቋሚ የሥራ ዕድል እና የገቢ ምንጭ ፈጥረዋል።"
+            },
+            {
+                id: 39,
+                part: "Part III • Multiple-Choice (Q29)",
+                type: "mcq",
+                question: "29. From which Ancient Greek root words is the word 'theatre' derived?",
+                options: [
+                    { key: "A", text: "A. 'Theatron' (a place for viewing) and 'theaomai' (to see, watch, or observe)" },
+                    { key: "B", text: "B. 'Kino' (movement) and 'graphia' (writing)" },
+                    { key: "C", text: "C. 'Drama' (to sing) and 'orkhestra' (to paint)" },
+                    { key: "D", text: "D. 'Poiesis' (creation) and 'mimesis' (sound)" }
+                ],
+                correct: "A",
+                explanationEn: "The word 'theatre' originates from the Ancient Greek 'theatron' (meaning 'a place for viewing') and 'theaomai' (meaning 'to see, watch, view, or observe').",
+                explanationAm: "ትክክለኛው መልስ A ('Theatron' እና 'theaomai') ነው። 'ቴአትር' የሚለው ቃል የመጣው 'ቴአትሮን' (መመልከቻ ቦታ) እና 'ቴአኦማይ' (ማየት ወይም መመልከት) ከሚሉ የጥንት ግሪክ ቃላት ነው።"
+            },
+            {
+                id: 40,
+                part: "Part III • Multiple-Choice (Q30)",
+                type: "mcq",
+                question: "30. How does the textbook define theatre as a performing art?",
+                options: [
+                    { key: "A", text: "A. A collaborative art form combining words, voice, movement, and visual elements with live performers before an audience" },
+                    { key: "B", text: "B. A silent architectural design of buildings and public squares" },
+                    { key: "C", text: "C. A solitary visual art form consisting solely of painted scenery on canvas" },
+                    { key: "D", text: "D. A pre-recorded audio-video medium projected onto a large screen" }
+                ],
+                correct: "A",
+                explanationEn: "Theatre is a collaborative performing art that combines dialogue (words), voice, physical movement, and visual stage elements using live actors/actresses before a live audience on a stage.",
+                explanationAm: "ትክክለኛው መልስ A ነው። ቴአትር ቃላትን (ንግግርን)፣ ድምፅን፣ የሰውነት እንቅስቃሴን እና ዕይታዊ አካላትን በማቀናጀት በሕያው ተዋናዮች አማካኝነት በተመልካች ፊት በመድረክ ላይ የሚቀርብ የጋራ የክወና ጥበብ ነው።"
+            },
+            {
+                id: 41,
+                part: "Part III • Multiple-Choice (Q31)",
+                type: "mcq",
+                question: "31. What is probably the first original African play ever written and produced in Ethiopia?",
+                options: [
+                    { key: "A", text: "A. Afajeshign (You Made Me Quarrel)" },
+                    { key: "B", text: "B. Telfo Bekise (Marriage by Abduction)" },
+                    { key: "C", text: "C. Yedem Dimts (Echo of Blood)" },
+                    { key: "D", text: "D. Fabula (Comedy of Animals or Yawureoch Commedia)" }
+                ],
+                correct: "D",
+                explanationEn: "'Fabula' (Yawureoch Commedia / Comedy of Animals) is recognized by theatre historians (such as Plastow, 2010) as likely the first original African play ever written and staged.",
+                explanationAm: "ትክክለኛው መልስ D (Fabula / ፋቡላ - የአውሬዎች ኮሜዲ) ነው። 'ፋቡላ' በኢትዮጵያ የተጻፈና የታየ የመጀመሪያው ሀገር በቀል የአፍሪካ ተውኔት ተደርጎ ይወሰዳል።"
+            },
+            {
+                id: 42,
+                part: "Part III • Multiple-Choice (Q32)",
+                type: "mcq",
+                question: "32. Who wrote the satirical play 'Fabula' (Comedy of Animals) around 1913?",
+                options: [
+                    { key: "A", text: "A. Tsegaye GebreMedhin" },
+                    { key: "B", text: "B. Fitawrari Teklehawariat Teklemariam" },
+                    { key: "C", text: "C. Yoftahe Nigusse" },
+                    { key: "D", text: "D. Kebede Mikael" }
+                ],
+                correct: "B",
+                explanationEn: "Fitawrari Teklehawariat Teklemariam (born 1881, educated in Russia and France) wrote and produced 'Fabula' in Amharic around 1913 as a satirical critique of contemporary administration.",
+                explanationAm: "ትክክለኛው መልስ B (Fitawrari Teklehawariat Teklemariam / ፊታውራሪ ተክለሐዋርያት ተክለማርያም) ነው። በሩሲያና ፈረንሳይ የተማሩት ፊታውራሪ ተክለሐዋርያት በ1913 ገደማ 'ፋቡላ' የተባለውን ተውኔት ደርሰዋል።"
+            },
+            {
+                id: 43,
+                part: "Part III • Multiple-Choice (Q33)",
+                type: "mcq",
+                question: "33. In what year and why was the Hager Fikir Theatre (Hager Fikir Maheber) founded by Mekonnen Habtewold?",
+                options: [
+                    { key: "A", text: "A. In 1935, to inspire Ethiopian patriotism against the upcoming Italian invasion" },
+                    { key: "B", text: "B. In 1978, to establish a university department for theatre arts" },
+                    { key: "C", text: "C. In 1914, to train students at Menelik II School in European drama" },
+                    { key: "D", text: "D. In 1955, to celebrate the Silver Jubilee of Emperor Haile Selassie" }
+                ],
+                correct: "A",
+                explanationEn: "Hager Fikir Theatre was founded in 1935 by Mekonnen Habtewold as 'Hager Fikir Maheber' to encourage Ethiopian patriotism and unity against the impending Italian invasion.",
+                explanationAm: "ትክክለኛው መልስ A ነው። ሀገር ፍቅር ቴአትር (ሀገር ፍቅር ማኅበር) በ1935 እ.ኤ.አ በመኮንን ሀብተወልድ የተመሠረተው የጣሊያን ወረራን ለመቋቋም የሕዝቡን የሀገር ፍቅር ስሜት ለማነሳሳት ነበር።"
+            },
+            {
+                id: 44,
+                part: "Part III • Multiple-Choice (Q34)",
+                type: "mcq",
+                question: "34. Where did the first open-air productions of Hager Fikir Theatre take place?",
+                options: [
+                    { key: "A", text: "A. Amist Kilo campus" },
+                    { key: "B", text: "B. Cinema Marconi hall" },
+                    { key: "C", text: "C. Menelik Square in Addis Ababa" },
+                    { key: "D", text: "D. Axumite royal court" }
+                ],
+                correct: "C",
+                explanationEn: "Before moving to its permanent hall in Piazza after 1941, Hager Fikir Theatre staged its first open-air patriotic performances at Menelik Square in central Addis Ababa.",
+                explanationAm: "ትክክለኛው መልስ C (Menelik Square in Addis Ababa / አዲስ አበባ ምኒልክ አደባባይ) ነው። የሀገር ፍቅር ቴአትር የመጀመሪያዎቹ የአደባባይ ትርኢቶች የቀረቡት በምኒልክ አደባባይ ነበር።"
+            },
+            {
+                id: 45,
+                part: "Part III • Multiple-Choice (Q35)",
+                type: "mcq",
+                question: "35. Which Hager Fikir director was arrested in 1975 during the Derg regime for his play 'Iqaw' ('The Thing')?",
+                options: [
+                    { key: "A", text: "A. Mengistu Lemma" },
+                    { key: "B", text: "B. Debebe Eshetu" },
+                    { key: "C", text: "C. Abate Mekuria" },
+                    { key: "D", text: "D. Tesfaye Gessesse" }
+                ],
+                correct: "D",
+                explanationEn: "Due to strict government censorship during the Derg regime, Hager Fikir director Tesfaye Gessesse was arrested in 1975 for his play 'Iqaw' ('The Thing'), which authorities deemed anti-revolutionary.",
+                explanationAm: "ትክክለኛው መልስ D (Tesfaye Gessesse / ተስፋዬ ገሠሠ) ነው። በደርግ ዘመን በነበረው ሳንሱር ምክንያት የሀገር ፍቅር ቴአትር ዳይሬክተር የነበሩት ተስፋዬ ገሠሠ 'ዕቃው' በተሰኘው ተውኔታቸው ምክንያት በ1975 እ.ኤ.አ ታስረው ነበር።"
+            },
+            {
+                id: 46,
+                part: "Part III • Multiple-Choice (Q36)",
+                type: "mcq",
+                question: "36. What was the Ethiopian National Theatre formerly known as when it was inaugurated in 1955?",
+                options: [
+                    { key: "A", text: "A. Ras Theatre" },
+                    { key: "B", text: "B. Haile Selassie First Theater" },
+                    { key: "C", text: "C. Seytan Bet" },
+                    { key: "D", text: "D. Menelik II Playhouse" }
+                ],
+                correct: "B",
+                explanationEn: "Inaugurated in 1955 during the Silver Jubilee celebrations of the Emperor's coronation, the Ethiopian National Theatre was originally named the Haile Selassie First Theater.",
+                explanationAm: "ትክክለኛው መልስ B (Haile Selassie First Theater / ቀዳማዊ ኃይለ ሥላሴ ቴአትር) ነው። የኢትዮጵያ ብሔራዊ ቴአትር በ1955 እ.ኤ.አ (በንጉሠ ነገሥቱ የዘውድ በዓል ኢዮቤልዩ) ሲመረቅ 'ቀዳማዊ ኃይለ ሥላሴ ቴአትር' ይባል ነበር።"
+            },
+            {
+                id: 47,
+                part: "Part III • Multiple-Choice (Q37)",
+                type: "mcq",
+                question: "37. Who was the Austrian composer who became the first director of the Ethiopian National Theater?",
+                options: [
+                    { key: "A", text: "A. Franz Zelwecker" },
+                    { key: "B", text: "B. Ludwig van Beethoven" },
+                    { key: "C", text: "C. Wolfgang Amadeus Mozart" },
+                    { key: "D", text: "D. Franz Joseph Haydn" }
+                ],
+                correct: "A",
+                explanationEn: "The Austrian composer and conductor Franz Zelwecker served as the first director of the Ethiopian National Theater when it was established.",
+                explanationAm: "ትክክለኛው መልስ A (Franz Zelwecker / ፍራንዝ ዜልዌከር) ነው። ኦስትሪያዊው የሙዚቃ አቀናባሪ ፍራንዝ ዜልዌከር የኢትዮጵያ ብሔራዊ ቴአትር የመጀመሪያው ዳይሬክተር ነበር።"
+            },
+            {
+                id: 48,
+                part: "Part III • Multiple-Choice (Q38)",
+                type: "mcq",
+                question: "38. During which historical period in Ethiopia did passion plays develop as part of Christian church ceremonies every Easter?",
+                options: [
+                    { key: "A", text: "A. Following the opening of Addis Ababa University in 1978" },
+                    { key: "B", text: "B. After the establishment of the Derg regime in 1974" },
+                    { key: "C", text: "C. During the Italian occupation of 1936–1941" },
+                    { key: "D", text: "D. With the advent of Christianity following the Axumite period" }
+                ],
+                correct: "D",
+                explanationEn: "With the advent of Christianity in Ethiopia following the Axumite era, liturgical passion pageants developed as part of church ceremonies performed every Easter with vestments, prayer sticks, drums, and sistra.",
+                explanationAm: "ትክክለኛው መልስ D ነው። በኢትዮጵያ ከአክሱም ዘመን በኋላ ክርስትና መስፋፋቱን ተከትሎ በየዓመቱ በፋሲካ በዓል በቤተክርስቲያን ሥነ-ሥርዓት ውስጥ ሃይማኖታዊ ትርኢቶች (passion plays) ዳብረዋል።"
+            },
+            {
+                id: 49,
+                part: "Part III • Multiple-Choice (Q39)",
+                type: "mcq",
+                question: "39. Who wrote the allegorical pre-war play 'Afajeshign' ('You Made Me Quarrel')?",
+                options: [
+                    { key: "A", text: "A. Dejazmatch Girmatchew" },
+                    { key: "B", text: "B. Melaku Begosew" },
+                    { key: "C", text: "C. Captain Nalbandian" },
+                    { key: "D", text: "D. Yoftahe Nigusse" }
+                ],
+                correct: "D",
+                explanationEn: "Yoftahe Nigusse wrote and produced 'Afajeshign' ('You Made Me Quarrel'), a poetic allegorical play with songs and dance that forewarned Ethiopians of the impending danger of war.",
+                explanationAm: "ትክክለኛው መልስ D (Yoftahe Nigusse / ዮፍታሔ ንጉሤ) ነው። ዮፍታሔ ንጉሤ ከጣሊያን ወረራ በፊት የኢትዮጵያን አደጋ የሚተነብየውን 'አፋጀሽኝ' የተባለ ዝነኛ ተውኔት ጽፈዋል።"
+            },
+            {
+                id: 50,
+                part: "Part III • Multiple-Choice (Q40)",
+                type: "mcq",
+                question: "40. Which playwright wrote the popular satirical stage comedies 'Telfo Bekise' and 'Yalacha Gabitcha'?",
+                options: [
+                    { key: "A", text: "A. Bitwoded Mekonen Endalkatchew" },
+                    { key: "B", text: "B. Tsegaye GebreMedhin" },
+                    { key: "C", text: "C. Mengistu Lemma" },
+                    { key: "D", text: "D. Kebede Mikael" }
+                ],
+                correct: "C",
+                explanationEn: "Mengistu Lemma authored the celebrated stage comedies 'Telfo Bekise' ('Marriage by Abduction') and 'Yalacha Gabitcha' ('The Marriage of Unequals'), known for their sharp satire and deep insight into Ethiopian society.",
+                explanationAm: "ትክክለኛው መልስ C (Mengistu Lemma / መንግሥቱ ለማ) ነው። መንግሥቱ ለማ 'ጠልፎ በኪሴ' እና 'ያላቻ ጋብቻ' የተባሉ ታዋቂ አስቂኝ እና ማኅበራዊ ሂስ ያላቸው ተውኔቶችን ደርሰዋል።"
+            },
+            {
+                id: 51,
+                part: "Part III • Multiple-Choice (Q41)",
+                type: "mcq",
+                question: "41. In what year was the Theater Arts Department of Addis Ababa University opened?",
+                options: [
+                    { key: "A", text: "A. 1935" },
+                    { key: "B", text: "B. 1978" },
+                    { key: "C", text: "C. 1955" },
+                    { key: "D", text: "D. 1991" }
+                ],
+                correct: "B",
+                explanationEn: "The Department of Theatre Arts at Addis Ababa University was established in 1978, training skilled graduates who have contributed enormously to Ethiopian theatre and media.",
+                explanationAm: "ትክክለኛው መልስ B (1978) ነው። የአዲስ አበባ ዩኒቨርሲቲ የቴአትር ጥበባት ትምህርት ክፍል በ1978 እ.ኤ.አ ተከፍቶ ብቁ ባለሙያዎችን በማፍራት ላይ ይገኛል።"
+            },
+            {
+                id: 52,
+                part: "Part III • Multiple-Choice (Q42)",
+                type: "mcq",
+                question: "42. What is the main difference between theatre and film as mediums of performance?",
+                options: [
+                    { key: "A", text: "A. Theatre never uses scripts, whereas film never uses actors" },
+                    { key: "B", text: "B. Theatre uses only sound without visuals, whereas film uses only live actors" },
+                    { key: "C", text: "C. Theatre was invented in the 20th century, whereas film began in Ancient Greece" },
+                    { key: "D", text: "D. Theatre is a live performance before an audience on stage, whereas film is an audio-video medium projected on a screen" }
+                ],
+                correct: "D",
+                explanationEn: "Theatre involves live actors performing in real time before an audience on a stage, whereas film (cinema) is a recorded audio-visual medium projected onto a screen.",
+                explanationAm: "ትክክለኛው መልስ D ነው። ቴአትር ተዋናዮች በቀጥታ በተመልካች ፊት በመድረክ ላይ የሚያቀርቡት ሕያው ጥበብ ሲሆን፣ ፊልም ግን በካሜራ ተቀርፆ በስክሪን ላይ የሚታይ የድምፅና ምስል ጥበብ ነው።"
+            },
+            {
+                id: 53,
+                part: "Part III • Multiple-Choice (Q43)",
+                type: "mcq",
+                question: "43. During whose reign was film first introduced to Ethiopia, and what was the first cinema hall called?",
+                options: [
+                    { key: "A", text: "A. The Derg regime; the first cinema hall was called Ras Theatre" },
+                    { key: "B", text: "B. Emperor Menelik II; the first cinema hall was called Seytan Bet (House of the Devil)" },
+                    { key: "C", text: "C. Emperor Haile Selassie I; the first cinema hall was called Cinema Marconi" },
+                    { key: "D", text: "D. Emperor Tewodros II; the first cinema hall was called Hager Fikir" }
+                ],
+                correct: "B",
+                explanationEn: "Film was first introduced to Ethiopia during the reign of Emperor Menelik II, and the first cinema hall, opened in 1923, was nicknamed 'Seytan Bet' ('House of the Devil') by astonished locals.",
+                explanationAm: "ትክክለኛው መልስ B ነው። ፊልም ወደ ኢትዮጵያ የገባው በዳግማዊ አፄ ምኒልክ ዘመን ሲሆን በ1923 እ.ኤ.አ የተከፈተው የመጀመሪያው የሲኒማ ቤት 'ሰይጣን ቤት' ተብሎ ይጠራ ነበር።"
+            },
+            {
+                id: 54,
+                part: "Part III • Multiple-Choice (Q44)",
+                type: "mcq",
+                question: "44. Which renowned Ethiopian film director produced the film 'Harvest Three Thousand Years'?",
+                options: [
+                    { key: "A", text: "A. Asnakech Worku" },
+                    { key: "B", text: "B. Tesfaye Sahilu" },
+                    { key: "C", text: "C. Wogayehu Nigatu" },
+                    { key: "D", text: "D. Haile Gerima" }
+                ],
+                correct: "D",
+                explanationEn: "Renowned Ethiopian filmmaker Haile Gerima directed and produced 'Harvest Three Thousand Years' ('Mirt Sost Shi Amet'), portraying the struggles of peasantry under the feudal system.",
+                explanationAm: "ትክክለኛው መልስ D (Haile Gerima / ኃይሌ ገሪማ) ነው። ታዋቂው ኢትዮጵያዊ የፊልም ባለሙያ ኃይሌ ገሪማ በፊውዳሉ ሥርዓት የገበሬውን ሕይወት የሚያሳየውን 'ምርት ሦስት ሺህ ዓመት' (Harvest Three Thousand Years) የተሰኘ ፊልም አዘጋጅቷል።"
+            },
+            {
+                id: 55,
+                part: "Part III • Multiple-Choice (Q45)",
+                type: "mcq",
+                question: "45. What are the seven basic elements of design listed in Unit One?",
+                options: [
+                    { key: "A", text: "A. Rhythm, Melody, Harmony, Pitch, Tempo, Dynamics, and Timbre" },
+                    { key: "B", text: "B. Primary, Secondary, Tertiary, Warm, Cool, Neutral, and Hue" },
+                    { key: "C", text: "C. Script, Stage, Actor, Lighting, Costume, Audience, and Director" },
+                    { key: "D", text: "D. Space, Line, Shape, Form, Texture, Value, and Color" }
+                ],
+                correct: "D",
+                explanationEn: "The seven fundamental elements of visual design are Space, Line, Shape, Form, Texture, Value, and Color—the building blocks artists combine to create visual works.",
+                explanationAm: "ትክክለኛው መልስ D (Space, Line, Shape, Form, Texture, Value, and Color / ቦታ፣ መስመር፣ ሼፕ፣ ፎርም፣ ቴክስቸር፣ ቫሊው እና ቀለም) ነው። እነዚህ ሰባቱ መሠረታዊ የዲዛይን አካላት ናቸው።"
+            },
+            {
+                id: 56,
+                part: "Part III • Multiple-Choice (Q46)",
+                type: "mcq",
+                question: "46. Which element of design has no dimension or scale and establishes a position in space when made visible as a dot?",
+                options: [
+                    { key: "A", text: "A. Texture" },
+                    { key: "B", text: "B. Volume" },
+                    { key: "C", text: "C. Point" },
+                    { key: "D", text: "D. Form" }
+                ],
+                correct: "C",
+                explanationEn: "A Point has no dimension or scale on its own; when rendered visibly as a dot, it establishes a specific location or position in space.",
+                explanationAm: "ትክክለኛው መልስ C (Point / ነጥብ) ነው። ነጥብ በራሱ መጠን የሌለው ሲሆን በወረቀት ላይ ሲነጥብ ግን በቦታ ውስጥ አንድን መገኛ ያመለክታል።"
+            },
+            {
+                id: 57,
+                part: "Part III • Multiple-Choice (Q47)",
+                type: "mcq",
+                question: "47. How is the element of design 'Space' defined?",
+                options: [
+                    { key: "A", text: "A. The roughness or smoothness of an object's surface" },
+                    { key: "B", text: "B. The area within, around, above, or below an object or objects" },
+                    { key: "C", text: "C. The lightness or darkness of a color" },
+                    { key: "D", text: "D. The path of a moving point across a surface" }
+                ],
+                correct: "B",
+                explanationEn: "Space refers to the area within, around, above, or below an object or objects, encompassing both positive space (occupied by objects) and negative space (empty surroundings).",
+                explanationAm: "ትክክለኛው መልስ B ነው። ቦታ (Space) በአንድ ነገር ውስጥ፣ ዙሪያ፣ በላይ ወይም በታች የሚገኝ ስፍራን የሚያመለክት የዲዛይን አካል ነው።"
+            },
+            {
+                id: 58,
+                part: "Part III • Multiple-Choice (Q48)",
+                type: "mcq",
+                question: "48. Why is depth in two-dimensional art considered an illusion?",
+                options: [
+                    { key: "A", text: "A. Because two-dimensional art exists on a flat surface rather than occupying real three-dimensional space" },
+                    { key: "B", text: "B. Because three-dimensional sculptures have no height or width" },
+                    { key: "C", text: "C. Because two-dimensional artists are not allowed to use color" },
+                    { key: "D", text: "D. Because points cannot be drawn on flat paper" }
+                ],
+                correct: "A",
+                explanationEn: "Because two-dimensional artworks exist entirely on a flat surface, any perception of three-dimensional depth is a visual illusion created through artistic techniques.",
+                explanationAm: "ትክክለኛው መልስ A ነው። ባለ ሁለት ገጽታ (2D) የሥነ-ጥበብ ሥራዎች የሚሠሩት በጠፍጣፋ ወለል ላይ ስለሆነ ጥልቀት ያላቸው እንዲመስሉ የሚደረገው በሥነ-ጥበባዊ ቅዠት (illusion) አማካኝነት ነው።"
+            },
+            {
+                id: 59,
+                part: "Part III • Multiple-Choice (Q49)",
+                type: "mcq",
+                question: "49. Which element of art is defined as the path of a moving point or a mark made by a tool dragged across a surface?",
+                options: [
+                    { key: "A", text: "A. Shape" },
+                    { key: "B", text: "B. Line" },
+                    { key: "C", text: "C. Form" },
+                    { key: "D", text: "D. Value" }
+                ],
+                correct: "B",
+                explanationEn: "Line is generated when a point moves through space or connects two points, such as a mark made by a pencil or brush dragged across a surface.",
+                explanationAm: "ትክክለኛው መልስ B (Line / መስመር) ነው። መስመር የሚፈጠረው አንድ ነጥብ በቦታ ውስጥ ሲንቀሳቀስ ወይም ሁለት ነጥቦች ሲገናኙ ነው።"
+            },
+            {
+                id: 60,
+                part: "Part III • Multiple-Choice (Q50)",
+                type: "mcq",
+                question: "50. Which type of line is made from a combination of diagonal lines?",
+                options: [
+                    { key: "A", text: "A. Curved lines" },
+                    { key: "B", text: "B. Zigzag lines" },
+                    { key: "C", text: "C. Horizontal lines" },
+                    { key: "D", text: "D. Vertical lines" }
+                ],
+                correct: "B",
+                explanationEn: "Zigzag lines are formed by joining diagonal lines that sharply change direction at angles.",
+                explanationAm: "ትክክለኛው መልስ B (Zigzag lines / ዚግዛግ መስመሮች) ነው። ዚግዛግ መስመሮች የሚሠሩት ሰያፍ (diagonal) መስመሮችን እርስ በርስ በማገናኘት ነው።"
+            },
+            {
+                id: 61,
+                part: "Part III • Multiple-Choice (Q51)",
+                type: "mcq",
+                question: "51. What is 'pressure' in drawing and line work?",
+                options: [
+                    { key: "A", text: "A. The distance between two geometric shapes on a canvas" },
+                    { key: "B", text: "B. The bending of light waves through a glass prism" },
+                    { key: "C", text: "C. The force used by the hand of an artist to create different values of line or strokes" },
+                    { key: "D", text: "D. The mixing of a primary color with a secondary color" }
+                ],
+                correct: "C",
+                explanationEn: "Pressure refers to the physical force applied by the artist's hand onto a drawing instrument to vary the darkness, thickness, and value of lines or strokes.",
+                explanationAm: "ትክክለኛው መልስ C ነው። በሥዕል ውስጥ 'ግፊት' (Pressure) ማለት ሰዓሊው የተለያየ የመስመር ጥንካሬ እና ጥላ ለመፍጠር በእጁ የሚጠቀመው ኃይል ነው።"
+            },
+            {
+                id: 62,
+                part: "Part III • Multiple-Choice (Q52)",
+                type: "mcq",
+                question: "52. How is a 'shape' created in visual art?",
+                options: [
+                    { key: "A", text: "A. When a line is enclosed to form a two-dimensional area" },
+                    { key: "B", text: "B. When white light is absorbed completely by a dark surface" },
+                    { key: "C", text: "C. When a flat circle is carved into a three-dimensional sphere" },
+                    { key: "D", text: "D. When short strokes change direction to form cross-hatching" }
+                ],
+                correct: "A",
+                explanationEn: "A shape is created whenever a line encloses an area, forming a flat, two-dimensional space defined by boundaries, color, or value contrast.",
+                explanationAm: "ትክክለኛው መልስ A ነው። ሼፕ (Shape) የሚፈጠረው አንድ መስመር ተዘግቶ ባለ ሁለት ገጽታ (2D) ክልል ሲፈጥር ነው።"
+            },
+            {
+                id: 63,
+                part: "Part III • Multiple-Choice (Q53)",
+                type: "mcq",
+                question: "53. Which of the following are the two major categories of shape?",
+                options: [
+                    { key: "A", text: "A. Geometric and organic" },
+                    { key: "B", text: "B. Actual and simulated" },
+                    { key: "C", text: "C. Vertical and horizontal" },
+                    { key: "D", text: "D. Warm and cool" }
+                ],
+                correct: "A",
+                explanationEn: "Shapes are classified into two major types: Geometric shapes (precise shapes like squares, circles, and triangles) and Organic shapes (free-form shapes found in nature like clouds and pebbles).",
+                explanationAm: "ትክክለኛው መልስ A (Geometric and organic / ጂኦሜትሪክ እና ኦርጋኒክ) ነው። ሼፖች በሁለት ዋና ዋና ክፍሎች ማለትም በጂኦሜትሪክ (እንደ ክብና ካሬ) እና በኦርጋኒክ (በተፈጥሮ የሚገኙ) ይከፈላሉ።"
+            },
+            {
+                id: 64,
+                part: "Part III • Multiple-Choice (Q54)",
+                type: "mcq",
+                question: "54. What is the key difference between 'shape' and 'form'?",
+                options: [
+                    { key: "A", text: "A. Shape has volume and depth, whereas form is completely flat" },
+                    { key: "B", text: "B. Shape is found only in sculpture, whereas form is found only in music" },
+                    { key: "C", text: "C. Shape uses primary colors, whereas form uses only neutral colors" },
+                    { key: "D", text: "D. Shape is two-dimensional, whereas form refers to objects that have three dimensions" }
+                ],
+                correct: "D",
+                explanationEn: "Shape is a flat two-dimensional area (height and width), whereas Form refers to three-dimensional objects that also have depth and volume.",
+                explanationAm: "ትክክለኛው መልስ D ነው። ሼፕ (Shape) ጠፍጣፋ ባለ ሁለት ገጽታ (2D) ሲሆን፣ ፎርም (Form) ግን ጥልቀት ያለው ባለ ሦስት ገጽታ (3D) አካል ነው።"
+            },
+            {
+                id: 65,
+                part: "Part III • Multiple-Choice (Q55)",
+                type: "mcq",
+                question: "55. What does 'texture' refer to as an element of design?",
+                options: [
+                    { key: "A", text: "A. The straightness of a line parallel to the horizon" },
+                    { key: "B", text: "B. The relative lightness or darkness of a shaded area" },
+                    { key: "C", text: "C. The tactile (physical) or visual surface quality of an object, such as rough, smooth, soft, or glossy" },
+                    { key: "D", text: "D. The purity or dullness of a hue on the color wheel" }
+                ],
+                correct: "C",
+                explanationEn: "Texture refers to how a surface feels physically (tactile) or appears to feel visually—such as rough, smooth, soft, hard, or glossy.",
+                explanationAm: "ትክክለኛው መልስ C ነው። ቴክስቸር (Texture) የአንድን ነገር የላይኛው ገጽታ ባህሪ (ሻካራ፣ ለስላሳ፣ ጠንካራ ወይም አንጸባራቂ መሆኑን) የሚያሳይ የዲዛይን አካል ነው።"
+            },
+            {
+                id: 66,
+                part: "Part III • Multiple-Choice (Q56)",
+                type: "mcq",
+                question: "56. What are the three best-known kinds of texture described in the textbook?",
+                options: [
+                    { key: "A", text: "A. Geeze, Ezeil, and Array" },
+                    { key: "B", text: "B. Actual, simulated, and invented" },
+                    { key: "C", text: "C. Primary, secondary, and tertiary" },
+                    { key: "D", text: "D. Geometric, organic, and free-form" }
+                ],
+                correct: "B",
+                explanationEn: "The three main categories of texture are Actual (real physical surface feel), Simulated (visual imitation of real texture), and Invented (decorative textures created from imagination).",
+                explanationAm: "ትክክለኛው መልስ B (Actual, simulated, and invented) ነው። ሦስቱ ዋና ዋና የቴክስቸር ዓይነቶች ተጨባጭ (Actual)፣ አስመሳይ (Simulated) እና ፈጠራዊ (Invented) ናቸው።"
+            },
+            {
+                id: 67,
+                part: "Part III • Multiple-Choice (Q57)",
+                type: "mcq",
+                question: "57. What is another name for 'Value', which describes the relative lightness or darkness of a color?",
+                options: [
+                    { key: "A", text: "A. Saturation" },
+                    { key: "B", text: "B. Intensity" },
+                    { key: "C", text: "C. Tone" },
+                    { key: "D", text: "D. Hue" }
+                ],
+                correct: "C",
+                explanationEn: "Value is also commonly called 'Tone'. It indicates the degree of lightness or darkness applied to an area based on the amount of light reflected.",
+                explanationAm: "ትክክለኛው መልስ C (Tone / ቶን) ነው። የአንድን ቀለም መንጣት ወይም መጥቆር የሚገልጸው 'ቫሊው' (Value) በሌላ ስሙ 'ቶን' ይባላል።"
+            },
+            {
+                id: 68,
+                part: "Part III • Multiple-Choice (Q58)",
+                type: "mcq",
+                question: "58. Who developed the color wheel in 1666 by bending the color spectrum into a circle?",
+                options: [
+                    { key: "A", text: "A. St. Yared" },
+                    { key: "B", text: "B. Guido d'Arezzo" },
+                    { key: "C", text: "C. Sir Isaac Newton" },
+                    { key: "D", text: "D. Leonardo da Vinci" }
+                ],
+                correct: "C",
+                explanationEn: "Sir Isaac Newton developed the first circular color wheel in 1666 after splitting white sunlight through a prism into the color spectrum and bending it into a circle.",
+                explanationAm: "ትክክለኛው መልስ C (Sir Isaac Newton / ሰር አይዛክ ኒውተን) ነው። ሰር አይዛክ ኒውተን በ1666 እ.ኤ.አ የብርሃን ስፔክትረምን ወደ ክብ ቅርጽ በማጠፍ የመጀመሪያውን የቀለም ጎማ (Color Wheel) ፈጥሯል።"
+            },
+            {
+                id: 69,
+                part: "Part III • Multiple-Choice (Q59)",
+                type: "mcq",
+                question: "59. Which colors are classified as the three primary colors on the color wheel?",
+                options: [
+                    { key: "A", text: "A. Red, yellow, and blue" },
+                    { key: "B", text: "B. Orange, green, and purple" },
+                    { key: "C", text: "C. Red-orange, blue-green, and yellow-purple" },
+                    { key: "D", text: "D. Black, white, and gray" }
+                ],
+                correct: "A",
+                explanationEn: "Red, yellow, and blue are the three primary colors. They are spaced equally on the color wheel and cannot be created by mixing other colors.",
+                explanationAm: "ትክክለኛው መልስ A (Red, yellow, and blue / ቀይ፣ ቢጫ እና ሰማያዊ) ነው። እነዚህ ሦስቱ ሌሎች ቀለማትን በመቀላቀል የማይገኙ መሠረታዊ (Primary) ቀለማት ናቸው።"
+            },
+            {
+                id: 70,
+                part: "Part III • Multiple-Choice (Q60)",
+                type: "mcq",
+                question: "60. Which colors are considered neutral colors that do not appear on the color chart and are neither warm nor cool?",
+                options: [
+                    { key: "A", text: "A. Red, orange, and yellow" },
+                    { key: "B", text: "B. Purple, green, and orange" },
+                    { key: "C", text: "C. Blue, green, and violet" },
+                    { key: "D", text: "D. Black, white, and gray" }
+                ],
+                correct: "D",
+                explanationEn: "Black, white, and gray are neutral colors. They do not appear on the traditional color wheel and carry neither warm nor cool color temperature.",
+                explanationAm: "ትክክለኛው መልስ D (Black, white, and gray / ጥቁር፣ ነጭ እና ግራጫ) ነው። እነዚህ ገለልተኛ (Neutral) ቀለማት በቀለም ጎማው ላይ የማይገኙ እና ሞቃት ወይም ቀዝቃዛ የማይባሉ ናቸው።"
+            }
+        ];
+
+        // =========================================================
+        // APPLICATION STATE
+        // =========================================================
+        let studentInfo = { name: "", id: "" };
+        let currentIndex = 0;
+        let userAnswers = {}; // { [questionId]: selectedKey }
+        let autoNarrate = true;
+        let selectedBritishFemaleVoice = null;
+
+        // =========================================================
+        // DEDICATED BRITISH FEMALE VOICE NARRATOR (Web Speech API)
+        // =========================================================
+        function initBritishVoice() {
+            if (!('speechSynthesis' in window)) return;
+            const loadVoices = () => {
+                const voices = window.speechSynthesis.getVoices();
+                if (!voices.length) return;
+
+                // Prioritize authentic British English (en-GB) female voices
+                const ukVoices = voices.filter(v =>
+                    v.lang.toLowerCase().includes('en-gb') ||
+                    v.lang.toLowerCase().includes('en_gb') ||
+                    v.name.toLowerCase().includes('uk english') ||
+                    v.name.toLowerCase().includes('british')
+                );
+
+                const preferredFemaleNames = [
+                    'hazel', 'libby', 'sonia', 'kate', 'serena', 'martha',
+                    'stephanie', 'emma', 'amy', 'fiona', 'female', 'woman'
+                ];
+
+                selectedBritishFemaleVoice =
+                    ukVoices.find(v => preferredFemaleNames.some(name => v.name.toLowerCase().includes(name))) ||
+                    ukVoices[0] ||
+                    voices.find(v => v.lang.startsWith('en') && preferredFemaleNames.some(name => v.name.toLowerCase().includes(name))) ||
+                    voices.find(v => v.lang.startsWith('en')) ||
+                    voices[0];
+            };
+
+            loadVoices();
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        function speakText(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            if (selectedBritishFemaleVoice) {
+                utterance.voice = selectedBritishFemaleVoice;
+            }
+            utterance.lang = 'en-GB';
+            utterance.rate = 0.96;
+            utterance.pitch = 1.08;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function stopNarration() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function toggleAutoNarrate() {
+            autoNarrate = !autoNarrate;
+            const statusText = document.getElementById('narratorStatusText');
+            const icon = document.getElementById('narratorIcon');
+            statusText.textContent = autoNarrate ? "ON" : "OFF";
+            icon.className = autoNarrate
+                ? "fa-solid fa-volume-high text-indigo-600"
+                : "fa-solid fa-volume-xmark text-slate-400";
+            if (!autoNarrate) stopNarration();
+            showToast(autoNarrate ? "British Female Narrator enabled." : "Voice Narrator muted.", "info");
+        }
+
+        function narrateCurrentQuestion() {
+            const q = quizData[currentIndex];
+            const cleanQuestion = q.question.replace(/^\d+\.\s*/, '');
+            const optionsSpeech = q.options.map(o => o.text).join('. ');
+            speakText(`${q.part}. ${cleanQuestion}. Options are: ${optionsSpeech}`);
+        }
+
+        function narrateExplanation() {
+            const q = quizData[currentIndex];
+            const isCorrect = userAnswers[q.id] === q.correct;
+            const prefix = isCorrect ? "Well done! That is correct. " : `Incorrect. The correct answer is ${q.correct}. `;
+            speakText(prefix + q.explanationEn);
+        }
+
+        // =========================================================
+        // TOAST NOTIFICATION SYSTEM (No alert/confirm used)
+        // =========================================================
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const styles = {
+                info: "bg-slate-900 text-white border-slate-700",
+                success: "bg-emerald-600 text-white border-emerald-500",
+                warning: "bg-amber-500 text-slate-950 border-amber-400",
+                error: "bg-rose-600 text-white border-rose-500"
+            };
+            const icons = {
+                info: "fa-circle-info",
+                success: "fa-circle-check",
+                warning: "fa-triangle-exclamation",
+                error: "fa-circle-exclamation"
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl shadow-lg border text-xs sm:text-sm font-semibold transition-all duration-300 ${styles[type] || styles.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // =========================================================
+        // QUIZ START & RENDERING LOGIC
+        // =========================================================
+        function startQuiz() {
+            const nameInput = document.getElementById('studentName').value.trim();
+            const idInput = document.getElementById('studentId').value.trim();
+
+            if (!nameInput || !idInput) {
+                showToast("Please enter both your Full Name and Student ID Number to begin.", "error");
+                if (!nameInput) document.getElementById('studentName').focus();
+                else document.getElementById('studentId').focus();
+                return;
+            }
+
+            studentInfo = { name: nameInput, id: idInput };
+            document.getElementById('displayStudentName').textContent = studentInfo.name;
+            document.getElementById('displayStudentId').textContent = `Student ID: ${studentInfo.id}`;
+
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+
+            buildNavigatorGrid();
+            renderQuestion(0);
+
+            if (autoNarrate) {
+                narrateCurrentQuestion();
+            }
+        }
+
+        function buildNavigatorGrid() {
+            const grid = document.getElementById('questionNavGrid');
+            grid.innerHTML = '';
+            quizData.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `nav-btn-${idx}`;
+                btn.textContent = idx + 1;
+                btn.onclick = () => {
+                    renderQuestion(idx);
+                    if (autoNarrate && !userAnswers[quizData[idx].id]) {
+                        narrateCurrentQuestion();
+                    }
+                };
+                btn.className = "w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-indigo-100";
+                grid.appendChild(btn);
+            });
+        }
+
+        function updateNavigatorAndStats() {
+            let correctCount = 0;
+            const answeredCount = Object.keys(userAnswers).length;
+
+            quizData.forEach((item, idx) => {
+                const navBtn = document.getElementById(`nav-btn-${idx}`);
+                if (!navBtn) return;
+
+                const ans = userAnswers[item.id];
+                let baseClass = "w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center transition cursor-pointer ";
+
+                if (ans !== undefined) {
+                    if (ans === item.correct) {
+                        correctCount++;
+                        baseClass += "bg-emerald-500 text-white ";
+                    } else {
+                        baseClass += "bg-rose-500 text-white ";
+                    }
+                } else {
+                    baseClass += "bg-slate-100 text-slate-600 hover:bg-indigo-100 ";
+                }
+
+                if (idx === currentIndex) {
+                    baseClass += "ring-2 ring-offset-1 ring-indigo-600 scale-105 ";
+                }
+
+                navBtn.className = baseClass;
+            });
+
+            document.getElementById('progressCountText').textContent = `${answeredCount} / ${quizData.length} Answered`;
+            document.getElementById('liveScoreText').textContent = `${correctCount} / ${quizData.length}`;
+            const pct = Math.max(2, Math.round(((currentIndex + 1) / quizData.length) * 100));
+            document.getElementById('progressBar').style.width = `${pct}%`;
+        }
+
+        function renderQuestion(index) {
+            currentIndex = index;
+            const q = quizData[index];
+            const selectedAnswer = userAnswers[q.id];
+            const isAnswered = selectedAnswer !== undefined;
+
+            // Update Header Labels
+            document.getElementById('partBadge').textContent = q.part;
+            document.getElementById('questionNumberLabel').textContent = `Question ${index + 1} of ${quizData.length}`;
+            document.getElementById('questionText').textContent = q.question;
+
+            // Matching hint visibility
+            const matchingInstruction = document.getElementById('matchingInstruction');
+            if (q.type === 'matching') {
+                matchingInstruction.classList.remove('hidden');
+            } else {
+                matchingInstruction.classList.add('hidden');
+            }
+
+            // Render Clickable Options
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            // Use responsive 2-column grid for Matching terms buttons & True/False, single column for MCQs
+            if (q.type === 'matching') {
+                optionsContainer.className = "grid grid-cols-1 sm:grid-cols-2 gap-3";
+            } else if (q.type === 'tf') {
+                optionsContainer.className = "grid grid-cols-1 sm:grid-cols-2 gap-4";
+            } else {
+                optionsContainer.className = "space-y-3";
+            }
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.disabled = isAnswered; // Irreversible lock once answered
+
+                let btnStyle = "option-btn w-full text-left p-4 rounded-2xl border-2 font-semibold text-sm sm:text-base flex items-center justify-between gap-3 ";
+
+                if (!isAnswered) {
+                    btnStyle += "bg-white border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/40 text-slate-800 cursor-pointer";
+                } else {
+                    if (opt.key === q.correct) {
+                        // Highlight Correct Answer in Emerald Green
+                        btnStyle += "bg-emerald-50 border-emerald-500 text-emerald-950 shadow-sm";
+                    } else if (opt.key === selectedAnswer && selectedAnswer !== q.correct) {
+                        // Highlight Wrong Selection in Rose Red
+                        btnStyle += "bg-rose-50 border-rose-500 text-rose-950";
+                    } else {
+                        // Dim unselected options
+                        btnStyle += "bg-slate-50/70 border-slate-200/70 text-slate-400 opacity-75";
+                    }
+                }
+
+                btn.className = btnStyle;
+
+                // Right-side status icon
+                let badgeHtml = '';
+                if (isAnswered) {
+                    if (opt.key === q.correct) {
+                        badgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white shrink-0"><i class="fa-solid fa-check"></i> Correct</span>`;
+                    } else if (opt.key === selectedAnswer) {
+                        badgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-600 text-white shrink-0"><i class="fa-solid fa-xmark"></i> Your Choice</span>`;
+                    }
+                } else {
+                    badgeHtml = `<span class="w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs text-slate-400 shrink-0"><i class="fa-solid fa-circle text-[6px] opacity-0"></i></span>`;
+                }
+
+                btn.innerHTML = `
+                    <span class="leading-snug">${opt.text}</span>
+                    ${badgeHtml}
+                `;
+
+                btn.onclick = () => selectAnswer(opt.key);
+                optionsContainer.appendChild(btn);
+            });
+
+            // Show or hide instant feedback panel
+            const feedbackPanel = document.getElementById('feedbackPanel');
+            if (isAnswered) {
+                const isCorrect = selectedAnswer === q.correct;
+                feedbackPanel.classList.remove('hidden');
+
+                if (isCorrect) {
+                    feedbackPanel.className = "mt-7 rounded-2xl border-2 border-emerald-300 bg-emerald-50/80 p-5 sm:p-6 text-emerald-950";
+                    document.getElementById('feedbackIconBox').className = "w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white text-lg shrink-0";
+                    document.getElementById('feedbackIconBox').innerHTML = '<i class="fa-solid fa-check"></i>';
+                    document.getElementById('feedbackTitle').textContent = "Excellent! Correct Answer.";
+                    document.getElementById('feedbackSubtitle').textContent = `You selected (${selectedAnswer}). Answer is locked.`;
+                } else {
+                    feedbackPanel.className = "mt-7 rounded-2xl border-2 border-rose-300 bg-rose-50/80 p-5 sm:p-6 text-rose-950";
+                    document.getElementById('feedbackIconBox').className = "w-9 h-9 rounded-xl bg-rose-600 flex items-center justify-center text-white text-lg shrink-0";
+                    document.getElementById('feedbackIconBox').innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                    document.getElementById('feedbackTitle').textContent = `Incorrect — The correct answer is (${q.correct}).`;
+                    document.getElementById('feedbackSubtitle').textContent = `You selected (${selectedAnswer}). Answer is locked and cannot be changed.`;
+                }
+
+                document.getElementById('explanationEn').textContent = q.explanationEn;
+                document.getElementById('explanationAm').textContent = q.explanationAm;
+            } else {
+                feedbackPanel.classList.add('hidden');
+            }
+
+            // Update Prev / Next / Submit button states
+            document.getElementById('prevBtn').disabled = index === 0;
+            const nextBtn = document.getElementById('nextBtn');
+            if (index === quizData.length - 1) {
+                nextBtn.classList.add('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+            }
+
+            updateNavigatorAndStats();
+        }
+
+        function selectAnswer(chosenKey) {
+            const q = quizData[currentIndex];
+            // Enforce irreversible answer rule
+            if (userAnswers[q.id] !== undefined) {
+                showToast("This answer is already locked and cannot be changed.", "warning");
+                return;
+            }
+
+            userAnswers[q.id] = chosenKey;
+            renderQuestion(currentIndex);
+
+            if (autoNarrate) {
+                narrateExplanation();
+            }
+        }
+
+        function goPrev() {
+            if (currentIndex > 0) {
+                renderQuestion(currentIndex - 1);
+                if (autoNarrate && !userAnswers[quizData[currentIndex].id]) {
+                    narrateCurrentQuestion();
+                }
+            }
+        }
+
+        function goNext() {
+            if (currentIndex < quizData.length - 1) {
+                renderQuestion(currentIndex + 1);
+                if (autoNarrate && !userAnswers[quizData[currentIndex].id]) {
+                    narrateCurrentQuestion();
+                }
+            }
+        }
+
+        function jumpNextUnanswered() {
+            // Find next unanswered question wrapping around from currentIndex + 1
+            for (let offset = 1; offset <= quizData.length; offset++) {
+                const candidateIdx = (currentIndex + offset) % quizData.length;
+                if (userAnswers[quizData[candidateIdx].id] === undefined) {
+                    renderQuestion(candidateIdx);
+                    if (autoNarrate) narrateCurrentQuestion();
+                    return;
+                }
+            }
+            showToast("All 70 questions have been answered! You can now submit your quiz.", "success");
+        }
+
+        // =========================================================
+        // AUTO-GRADING & SUBMISSION LOGIC
+        // =========================================================
+        function calculateResults() {
+            let part1 = 0, part2 = 0, part3 = 0;
+            quizData.forEach(q => {
+                if (userAnswers[q.id] === q.correct) {
+                    if (q.type === 'tf') part1++;
+                    else if (q.type === 'matching') part2++;
+                    else part3++;
+                }
+            });
+            const total = part1 + part2 + part3;
+            const percentage = ((total / quizData.length) * 100).toFixed(1);
+            return {
+                part1,
+                part2,
+                part3,
+                total,
+                percentage,
+                answered: Object.keys(userAnswers).length
+            };
+        }
+
+        function getPerformanceGrade(pct) {
+            const val = parseFloat(pct);
+            if (val >= 90) return "A+ (Excellent)";
+            if (val >= 80) return "A (Very Good)";
+            if (val >= 70) return "B (Good)";
+            if (val >= 60) return "C (Satisfactory)";
+            if (val >= 50) return "D (Pass)";
+            return "F (Needs Review)";
+        }
+
+        function submitQuiz() {
+            const unansweredCount = quizData.length - Object.keys(userAnswers).length;
+            if (unansweredCount > 0) {
+                showToast(`Note: ${unansweredCount} question(s) were left unanswered and graded as 0.`, "warning");
+            }
+
+            stopNarration();
+            const res = calculateResults();
+            const gradeLabel = getPerformanceGrade(res.percentage);
+
+            // Populate Results Screen
+            document.getElementById('resultStudentMeta').textContent = `Student: ${studentInfo.name} | ID: ${studentInfo.id}`;
+            document.getElementById('finalScoreFraction').textContent = `${res.total} / ${quizData.length}`;
+            document.getElementById('finalPercentage').textContent = `${res.percentage}%`;
+            document.getElementById('finalGradeBadge').textContent = gradeLabel;
+            document.getElementById('finalAnsweredCount').textContent = `${res.answered} / ${quizData.length}`;
+
+            document.getElementById('part1Score').textContent = `${res.part1} / 5`;
+            document.getElementById('part2Score').textContent = `${res.part2} / 5`;
+            document.getElementById('part3Score').textContent = `${res.part3} / 60`;
+
+            // Save record to Teacher Dashboard storage
+            saveSubmissionToTeacherDashboard(res, gradeLabel);
+
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+
+            if (autoNarrate) {
+                speakText(`Assessment submitted. ${studentInfo.name}, your final score is ${res.total} out of 70, which is ${res.percentage} percent.`);
+            }
+        }
+
+        function reviewQuiz() {
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            renderQuestion(0);
+        }
+
+        // =========================================================
+        // EMAIL SCORE FEATURE (mesayferedegn2@gmail.com)
+        // =========================================================
+        function sendScoreViaEmail() {
+            const res = calculateResults();
+            const gradeLabel = getPerformanceGrade(res.percentage);
+            const recipient = "mesayferedegn2@gmail.com";
+            const subject = encodeURIComponent(`Grade 7 PVA Unit 1 Quiz Score - ${studentInfo.name} (ID: ${studentInfo.id})`);
+            const body = encodeURIComponent(
+`Hello Teacher,
+
+Here are my Grade 7 Performing and Visual Arts (Unit 1: Artistic Perceptions) Examination Results:
+
+- Student Full Name: ${studentInfo.name}
+- Student ID Number: ${studentInfo.id}
+- Total Score: ${res.total} / 70 (${res.percentage}%)
+- Grade Evaluation: ${gradeLabel}
+- Questions Answered: ${res.answered} / 70
+
+Section Breakdown:
+- Part I (True/False): ${res.part1} / 5
+- Part II (Matching): ${res.part2} / 5
+- Part III (Multiple-Choice): ${res.part3} / 60
+
+Submitted via YT Tutorial Center Interactive Quiz System.`
+            );
+
+            window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+            showToast("Opening email client addressed to mesayferedegn2@gmail.com...", "success");
+        }
+
+        // =========================================================
+        // TEACHER DASHBOARD (localStorage Persistence & CSV Export)
+        // =========================================================
+        const STORAGE_KEY = "g7_pva_unit1_submissions_v1";
+
+        function getStoredSubmissions() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveSubmissionToTeacherDashboard(res, gradeLabel) {
+            const records = getStoredSubmissions();
+            const newRecord = {
+                name: studentInfo.name,
+                id: studentInfo.id,
+                part1: res.part1,
+                part2: res.part2,
+                part3: res.part3,
+                total: res.total,
+                percentage: res.percentage,
+                grade: gradeLabel,
+                timestamp: new Date().toLocaleString()
+            };
+            records.unshift(newRecord);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+            updateDashboardBadge();
+        }
+
+        function updateDashboardBadge() {
+            const records = getStoredSubmissions();
+            document.getElementById('submissionBadge').textContent = records.length;
+        }
+
+        function openTeacherDashboard() {
+            const records = getStoredSubmissions();
+            const tbody = document.getElementById('teacherTableBody');
+            tbody.innerHTML = '';
+
+            document.getElementById('dashTotalStudents').textContent = records.length;
+
+            if (records.length === 0) {
+                document.getElementById('dashAvgScore').textContent = "0%";
+                document.getElementById('dashHighScore').textContent = "0 / 70";
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-8 text-center text-slate-500 font-medium">
+                            No student submissions recorded yet. Complete and submit the quiz to view results here.
+                        </td>
+                    </tr>
+                `;
+            } else {
+                const avg = (records.reduce((acc, r) => acc + parseFloat(r.percentage), 0) / records.length).toFixed(1);
+                const maxScore = Math.max(...records.map(r => r.total));
+                document.getElementById('dashAvgScore').textContent = `${avg}%`;
+                document.getElementById('dashHighScore').textContent = `${maxScore} / 70`;
+
+                records.forEach((rec) => {
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-50 transition";
+                    const mailSubject = encodeURIComponent(`Grade 7 PVA Unit 1 Result - ${rec.name} (${rec.id})`);
+                    const mailBody = encodeURIComponent(`Student: ${rec.name}\nID: ${rec.id}\nScore: ${rec.total}/70 (${rec.percentage}%)\nGrade: ${rec.grade}\nDate: ${rec.timestamp}`);
+
+                    tr.innerHTML = `
+                        <td class="py-3.5 px-4 font-bold text-slate-900">${rec.name}</td>
+                        <td class="py-3.5 px-4 font-medium text-slate-600">${rec.id}</td>
+                        <td class="py-3.5 px-4 text-xs font-semibold text-slate-600">${rec.part1}/5 &bull; ${rec.part2}/5 &bull; ${rec.part3}/60</td>
+                        <td class="py-3.5 px-4 font-extrabold text-indigo-700">${rec.total}/70 (${rec.percentage}%)</td>
+                        <td class="py-3.5 px-4 text-xs text-slate-500">${rec.timestamp}</td>
+                        <td class="py-3.5 px-4 text-right">
+                            <a href="mailto:mesayferedegn2@gmail.com?subject=${mailSubject}&body=${mailBody}"
+                               class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100">
+                                <i class="fa-solid fa-envelope"></i> Email
+                            </a>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            document.getElementById('teacherModal').classList.remove('hidden');
+        }
+
+        function closeTeacherDashboard() {
+            document.getElementById('teacherModal').classList.add('hidden');
+        }
+
+        function clearTeacherRecords() {
+            localStorage.removeItem(STORAGE_KEY);
+            updateDashboardBadge();
+            openTeacherDashboard();
+            showToast("All stored teacher dashboard records cleared.", "info");
+        }
+
+        function exportRecordsCSV() {
+            const records = getStoredSubmissions();
+            if (records.length === 0) {
+                showToast("No records available to export.", "warning");
+                return;
+            }
+            const headers = ["Student Name", "ID Number", "Part I (5)", "Part II (5)", "Part III (60)", "Total (70)", "Percentage", "Grade", "Submitted At"];
+            const rows = records.map(r => [
+                `"${r.name}"`, `"${r.id}"`, r.part1, r.part2, r.part3, r.total, `${r.percentage}%`, `"${r.grade}"`, `"${r.timestamp}"`
+            ]);
+            const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "Grade_7_PVA_Unit_1_Results.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("Exported student results as CSV.", "success");
+        }
+
+        // Initialize voice engine & dashboard badge on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            initBritishVoice();
+            updateDashboardBadge();
+        });
+    </script>
+</body>
+</html>
